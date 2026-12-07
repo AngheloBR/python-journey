@@ -10,6 +10,20 @@
 [![Author](https://img.shields.io/badge/Author-AngheloBR-6366f1?style=flat-square)](https://github.com/AngheloBR)
 [![Status](https://img.shields.io/badge/Status-In%20Progress-f59e0b?style=flat-square)]()
 
+## Empieza aquí
+
+La [guía de primeros pasos](docs/primeros-pasos.md) te lleva desde la instalación de Python hasta tu primera lección en Windows, macOS o Linux. Puedes seguirla con VS Code o con tu editor habitual.
+
+¿Ya puedes ejecutar un archivo `.py`? Escribe tu primer programa con la [práctica guiada de fundamentos](01_fundamentos/02_ejercicios/00_primera_practica.md).
+
+| Roadmap | Meta del nivel |
+| --- | --- |
+| [Básico](docs/roadmap/basico.md) | Crear un gestor de notas en memoria. |
+| [Intermedio](docs/roadmap/intermedio.md) | Construir un gestor de estudiantes con JSON y pruebas automatizadas. |
+| [Avanzado](docs/roadmap/avanzado.md) | Empaquetar una herramienta de consola que importe CSV y genere reportes con SQLite. |
+
+Los roadmaps indican qué material ya existe y qué se propone para cada entrega.
+
 ---
 
 ## 🌐 Languages / Idiomas
@@ -40,9 +54,9 @@ It's also my personal practice space. I use the same materials I create here to 
 python-journey/
 │
 ├── 📁 01_fundamentos/
-│   ├── temario/          ← theory + examples
-│   ├── ejercicios/       ← exercises (enunciados only)
-│   └── soluciones/       ← solutions
+│   ├── 01_temario/       ← theory + examples
+│   ├── 02_ejercicios/    ← exercise prompts
+│   └── 03_soluciones/    ← solutions
 │
 ├── 📁 02_control_de_flujo/
 ├── 📁 03_funciones/
@@ -72,9 +86,9 @@ python-journey/
 
 ### How to use this repo
 
-1. Start with `01_fundamentos/temario/` — read and run the examples
-2. Go to `01_fundamentos/ejercicios/` — try to solve them on your own
-3. If you get stuck, check `01_fundamentos/soluciones/`
+1. Set up Python and run your first example. [Getting started guide in Spanish](docs/primeros-pasos.md)
+2. Read and run the examples in [`01_temario`](01_fundamentos/01_temario/).
+3. Try the prompts in [`02_ejercicios`](01_fundamentos/02_ejercicios/) and compare your work with [`03_soluciones`](01_fundamentos/03_soluciones/).
 4. Move to the next module only when you feel comfortable
 
 ### Requirements
@@ -109,9 +123,9 @@ También es mi espacio personal de práctica. Uso los mismos materiales que creo
 python-journey/
 │
 ├── 📁 01_fundamentos/
-│   ├── temario/          ← teoría + ejemplos
-│   ├── ejercicios/       ← ejercicios (solo enunciados)
-│   └── soluciones/       ← soluciones
+│   ├── 01_temario/       ← teoría y ejemplos
+│   ├── 02_ejercicios/    ← enunciados
+│   └── 03_soluciones/    ← soluciones
 │
 ├── 📁 02_control_de_flujo/
 ├── 📁 03_funciones/
@@ -141,10 +155,10 @@ python-journey/
 
 ### ¿Cómo usar este repo?
 
-1. Empieza por `01_fundamentos/temario/` — lee y ejecuta los ejemplos
-2. Ve a `01_fundamentos/ejercicios/` — intenta resolverlos solo
-3. Si te atascas, revisa `01_fundamentos/soluciones/`
-4. Pasa al siguiente módulo solo cuando te sientas cómodo
+1. Instala Python y ejecuta tu primer ejemplo. [Guía de primeros pasos](docs/primeros-pasos.md)
+2. Lee y ejecuta los ejemplos de [`01_temario`](01_fundamentos/01_temario/).
+3. Intenta resolver los enunciados de [`02_ejercicios`](01_fundamentos/02_ejercicios/) y compara tu trabajo con [`03_soluciones`](01_fundamentos/03_soluciones/).
+4. Comprueba qué puedes hacer por tu cuenta con los ejercicios y el proyecto. [Roadmap básico](docs/roadmap/basico.md)
 
 ### Requisitos
 
