@@ -92,4 +92,4 @@ Predice qué saldrá si agregas una tercera nota de `20`. Luego deja solo el enc
 
 </details>
 
-Sigue con el roadmap para convertir esta idea en una herramienta que se pueda instalar y probar. [Roadmap avanzado](../roadmap/avanzado.md)
+Usa el lector fila por fila para construir una herramienta instalable que guarde notas en SQLite y genere reportes. [Proyecto de reportes](../../proyectos/reportes-notas/README.md) · [Roadmap avanzado](../roadmap/avanzado.md)

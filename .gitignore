@@ -5,3 +5,7 @@ __pycache__/
 env/
 venv/
 estudiantes_practica.json
+.venv/
+*.egg-info/
+proyectos/reportes-notas/build/
+notas_practica.sqlite3*

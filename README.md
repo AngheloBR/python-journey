@@ -20,7 +20,7 @@ En cada práctica, ejecuta el ejemplo, cambia un dato y predice qué saldrá ant
 | --- | --- | --- |
 | [Básico](docs/roadmap/basico.md) | [Escribe tu primer programa](01_fundamentos/02_ejercicios/00_primera_practica.md) | [Construye un gestor de notas en memoria](proyectos/gestor-notas/README.md). |
 | [Intermedio](docs/roadmap/intermedio.md) | [Guarda y recupera tus notas](docs/practicas/02-guardar-notas.md) | [Construye un gestor de estudiantes con JSON](proyectos/gestor-estudiantes/README.md). |
-| [Avanzado](docs/roadmap/avanzado.md) | [Lee un archivo de notas fila por fila](docs/practicas/03-leer-notas-csv.md) | Empaquetar una herramienta de consola que importe CSV y genere reportes con SQLite. |
+| [Avanzado](docs/roadmap/avanzado.md) | [Lee un archivo de notas fila por fila](docs/practicas/03-leer-notas-csv.md) | [Construye una herramienta de reportes con CSV y SQLite](proyectos/reportes-notas/README.md). |
 
 Los roadmaps indican qué material ya existe y qué se propone para cada entrega.
 

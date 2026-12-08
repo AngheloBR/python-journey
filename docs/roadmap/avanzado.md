@@ -20,6 +20,8 @@ Esta ruta amplía las lecciones actuales de generadores y decoradores con empaqu
 
 Construye un comando `notas` que importe un CSV con las columnas `registro_id`, `estudiante`, `curso` y `nota`, guarde las notas en SQLite y genere un resumen por curso. Incluye los subcomandos `importar` y `resumen`. La salida normal se escribe en stdout y los errores en stderr. Usa datos ficticios para los ejemplos.
 
+La guía recorre el lector, las transacciones, el reporte, la instalación y las pruebas. Puedes ejecutar la herramienta publicada y construir tu propia versión con los ejercicios. [Proyecto paso a paso](../../proyectos/reportes-notas/README.md)
+
 | Caso de prueba | Resultado esperado |
 | --- | --- |
 | Instalar el paquete y ejecutar `notas --help` | La ayuda está disponible fuera de la carpeta del código. |
