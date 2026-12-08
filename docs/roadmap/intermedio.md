@@ -18,7 +18,7 @@ Esta ruta combina lecciones existentes con trabajo nuevo sobre organización del
 
 ## Proyecto de cierre · Gestor de estudiantes con JSON
 
-Usa el gestor existente como referencia. Empieza por registrar a un estudiante y consultar su registro. Luego agrega notas de 0 a 20 y calcula sus resultados. Divide el programa en menú, lógica y almacenamiento. Documenta cómo ejecutar el programa y sus pruebas desde una copia recién descargada. [Gestor actual](../../10_proyecto_final/proyecto_final.py)
+Empieza por registrar a un estudiante y consultar su registro. Luego agrega notas enteras de 0 a 20, conserva los datos en JSON y comprueba el resultado con pruebas automáticas. La guía incluye ejercicios y soluciones para construir los módulos desde una carpeta vacía. [Construye el gestor paso a paso](../../proyectos/gestor-estudiantes/README.md)
 
 | Caso de prueba | Resultado esperado |
 | --- | --- |

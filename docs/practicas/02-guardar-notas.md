@@ -91,4 +91,4 @@ Antes de guardar otra vez, el lector muestra 2 notas porque todavía está leyen
 
 </details>
 
-Sigue con el trabajo de módulos y pruebas del nivel intermedio. [Roadmap intermedio](../roadmap/intermedio.md)
+Usa este patrón para guardar los registros completos de varios estudiantes y comprobar el resultado con pruebas. [Proyecto del gestor de estudiantes](../../proyectos/gestor-estudiantes/README.md) · [Roadmap intermedio](../roadmap/intermedio.md)
