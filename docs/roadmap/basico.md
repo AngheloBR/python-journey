@@ -21,9 +21,11 @@ Para estudiar cada módulo, ejecuta un ejemplo, modifica un dato y explica el re
 
 Construye un programa de consola que permita agregar notas enteras de **0 a 20** a un curso, listarlas, mostrar su promedio y salir con una opción del menú. Los datos viven en memoria durante la sesión. Separa los cálculos de las funciones que piden datos e imprimen el menú.
 
+La guía del proyecto te lleva desde un archivo vacío hasta el menú completo, con ejercicios para intentar antes de abrir cada solución. [Construye el gestor paso a paso](../../proyectos/gestor-notas/README.md)
+
 | Caso de prueba | Resultado esperado |
 | --- | --- |
-| Agregar 12 y 16 al mismo curso | El resumen muestra dos notas y un promedio de 14.00. |
+| Agregar 12 y 16 al mismo curso | Puedes listar las dos notas y consultar un promedio de 14.00. |
 | Agregar notas a dos cursos | Cada curso conserva su propia lista. |
 | Consultar un curso sin notas | Se muestra un mensaje claro y el menú sigue disponible. |
 | Ingresar 0, 20, 21 o texto | Se aceptan 0 y 20. Se rechazan 21 y el texto. |

@@ -86,4 +86,4 @@ Antes de ejecutar, predice qué mostrará el programa con `[12, 16, 20]`, `[0]` 
 
 </details>
 
-Sigue con los módulos de control de flujo, funciones y colecciones para completar el proyecto básico. [Roadmap básico](../roadmap/basico.md)
+Usa este cálculo para construir un gestor que agregue y consulte notas de varios cursos. La guía te muestra cómo hacerlo en pasos cortos. [Proyecto del gestor de notas](../../proyectos/gestor-notas/README.md) · [Roadmap básico](../roadmap/basico.md)
