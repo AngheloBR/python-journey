@@ -24,7 +24,8 @@
 # ─────────────────────────────────────────
 #  Ejercicio 2
 # ─────────────────────────────────────────
-# Usando el archivo "estudiantes.csv" del temario:
+# Usa la copia de ejemplo incluida en 06_archivos/datos/estudiantes.csv.
+# Puedes abrirla en tu editor para ver las columnas sin ejecutar el temario.
 # Lee los datos y calcula el promedio general del grupo.
 # Imprime también el estudiante con la nota más alta.
 

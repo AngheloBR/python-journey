@@ -61,15 +61,16 @@ print(f"El programa se ha ejecutado {count} veces.")
 # ─────────────────────────────────────────
 from datetime import datetime
 
+ruta_log = "log.txt"
 try:
-    with open("contador_log.txt", "r", encoding="utf-8") as f:
+    with open(ruta_log, "r", encoding="utf-8") as f:
         numero = len(f.readlines()) + 1
 except FileNotFoundError:
     numero = 1
 
 fecha = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-with open("log.txt", "a", encoding="utf-8") as f:
+with open(ruta_log, "a", encoding="utf-8") as f:
     f.write(f"Ejecución: {numero} | Fecha: {fecha}\n")
 
 print(f"Log actualizado — Ejecución #{numero}")

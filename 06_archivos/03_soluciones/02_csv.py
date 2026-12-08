@@ -9,6 +9,7 @@
 # ══════════════════════════════════════════════════════════════
 
 import csv
+from pathlib import Path
 
 
 # ─────────────────────────────────────────
@@ -35,7 +36,9 @@ with open("contactos.csv", "r", encoding="utf-8") as f:
 # ─────────────────────────────────────────
 #  Ejercicio 2
 # ─────────────────────────────────────────
-with open("estudiantes.csv", "r", encoding="utf-8") as f:
+# Partimos de la carpeta de este archivo para encontrar los datos del ejercicio.
+ruta_estudiantes = Path(__file__).resolve().parent.parent / "datos" / "estudiantes.csv"
+with ruta_estudiantes.open("r", newline="", encoding="utf-8") as f:
     reader = csv.DictReader(f)
     datos = list(reader)
 

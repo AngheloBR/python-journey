@@ -1,6 +1,6 @@
 # ══════════════════════════════════════════════════════════════
 #  Python Journey — by AngheloBR
-#  Módulo 10: Proyecto Final
+#  Proyecto original (material histórico)
 #  Sistema de Gestión de Estudiantes
 # ══════════════════════════════════════════════════════════════
 #
@@ -18,6 +18,7 @@
 
 import json
 import os
+import sys
 from datetime import datetime
 
 
@@ -77,7 +78,9 @@ class GestorEstudiantes:
         try:
             with open(self.ARCHIVO, "r", encoding="utf-8") as f:
                 datos = json.load(f)
-                self.estudiantes = [Estudiante.from_dict(d) for d in datos]
+            if not isinstance(datos, list):
+                raise ValueError("El archivo debe contener una lista de estudiantes.")
+            self.estudiantes = [Estudiante.from_dict(d) for d in datos]
         except FileNotFoundError:
             self.estudiantes = []
 
@@ -274,7 +277,11 @@ def accion_eliminar(gestor: GestorEstudiantes):
 #  Main
 # ─────────────────────────────────────────
 def main():
-    gestor = GestorEstudiantes()
+    try:
+        gestor = GestorEstudiantes()
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        print(f"No se pudo cargar {GestorEstudiantes.ARCHIVO}. Revisa el archivo: {error}", file=sys.stderr)
+        return 1
 
     acciones = {
         "1": accion_agregar,
@@ -299,7 +306,8 @@ def main():
         else:
             print("\n  ✗ Opción no válida.")
             pausar()
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

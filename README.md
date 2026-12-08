@@ -66,7 +66,9 @@ python-journey/
 ├── 📁 07_excepciones/
 ├── 📁 08_modulos/
 ├── 📁 09_avanzado/
-└── 📁 10_proyecto_final/
+├── 📁 10_proyecto_final/  ← original student manager, kept for reference
+├── 📁 docs/               ← setup, roadmaps and guided practice
+└── 📁 proyectos/          ← current capstone projects
 ```
 
 ### Curriculum
@@ -82,7 +84,10 @@ python-journey/
 | 07 | **Excepciones** | try/except/finally, custom exceptions |
 | 08 | **Módulos** | import, pip, virtual environments |
 | 09 | **Avanzado** | Comprehensions, decorators, generators |
-| 10 | **Proyecto final** | A mini project using everything above |
+
+Finish each level with its own project. The guides are in Spanish. [Basic grade manager](proyectos/gestor-notas/README.md) · [Intermediate JSON student manager](proyectos/gestor-estudiantes/README.md) · [Advanced CSV and SQLite reports](proyectos/reportes-notas/README.md)
+
+The original student manager is available as historical material. [Original project](10_proyecto_final/README.md)
 
 ### How to use this repo
 
@@ -135,7 +140,9 @@ python-journey/
 ├── 📁 07_excepciones/
 ├── 📁 08_modulos/
 ├── 📁 09_avanzado/
-└── 📁 10_proyecto_final/
+├── 📁 10_proyecto_final/  ← gestor original, material histórico
+├── 📁 docs/               ← instalación, roadmaps y prácticas guiadas
+└── 📁 proyectos/          ← proyectos de cierre actuales
 ```
 
 ### Temario
@@ -151,7 +158,10 @@ python-journey/
 | 07 | **Excepciones** | try/except/finally, excepciones personalizadas |
 | 08 | **Módulos** | import, pip, entornos virtuales |
 | 09 | **Avanzado** | Comprehensions, decoradores, generadores |
-| 10 | **Proyecto final** | Un mini proyecto usando todo lo anterior |
+
+Cada nivel termina con un proyecto guiado. [Básico · Gestor de notas](proyectos/gestor-notas/README.md) · [Intermedio · Gestor de estudiantes con JSON](proyectos/gestor-estudiantes/README.md) · [Avanzado · Reportes con CSV y SQLite](proyectos/reportes-notas/README.md)
+
+El primer gestor de estudiantes se conserva como material histórico. [Proyecto original](10_proyecto_final/README.md)
 
 ### ¿Cómo usar este repo?
 
@@ -173,4 +183,4 @@ Hecho por **[Anghelo](https://github.com/AngheloBR)** — Técnico en Redes y Se
 
 ## 📄 License / Licencia
 
-MIT © [AngheloBR](https://github.com/AngheloBR)
+[MIT](LICENSE) © [AngheloBR](https://github.com/AngheloBR)
