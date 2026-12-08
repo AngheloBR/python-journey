@@ -4,6 +4,8 @@
 
 **Punto de partida.** Debes saber dividir un programa en módulos, validar datos de entrada, manejar excepciones y escribir pruebas automatizadas. [Roadmap intermedio](intermedio.md)
 
+Para empezar, usa las mismas notas en un archivo CSV. Leerás una fila a la vez y harás el cálculo sin guardar toda la tabla en una lista. [Primera práctica avanzada](../practicas/03-leer-notas-csv.md)
+
 Esta ruta amplía las lecciones actuales de generadores y decoradores con empaquetado, persistencia y pruebas de integración.
 
 | Módulo | Qué se practica | Cómo comprobarlo |

@@ -20,7 +20,9 @@ python3 mi_primer_programa.py
 
 ## 1. Saluda con una variable
 
-Crea una variable `nombre` con el valor `"Ana"`. Usa `print()` para mostrar un saludo con ese nombre. Guarda, ejecuta y compara tu salida con el ejemplo.
+Escribe `nombre = "Ana"` en la primera línea. `nombre` es la etiqueta que eliges para poder usar ese texto más adelante. Las comillas le dicen a Python dónde empieza y dónde termina el texto.
+
+En la segunda línea, usa `print()` para mostrar algo en pantalla. Dentro de los paréntesis, une el texto `"Hola, "` y la variable `nombre` con `+`. Guarda y ejecuta el archivo.
 
 ```text
 Hola, Ana
@@ -33,14 +35,18 @@ Cambia `"Ana"` por tu nombre y predice qué se imprimirá antes de ejecutar. Si 
 
 ```python
 nombre = "Ana"
-print(f"Hola, {nombre}")
+print("Hola, " + nombre)
 ```
 
 </details>
 
 ## 2. Calcula el total de una compra
 
-Reemplaza el saludo por un programa que guarde una `cantidad` de 3 y un `precio_unitario` de 12.5. Multiplica ambos valores y muestra el total con dos decimales. Puedes usar `f"{total:.2f}"` para formatearlo.
+Reemplaza el saludo por dos variables. Pon `3` en `cantidad` y `12.5` en `precio_unitario`. Escribe ambos números sin comillas para que Python pueda hacer cuentas con ellos.
+
+En la siguiente línea, guarda `cantidad * precio_unitario` en una variable llamada `total`. El asterisco significa multiplicar. Prueba primero con `print(total)`. Aparecerá `37.5`.
+
+Para mostrarlo como un precio, cambia la última línea a `print(f"Total: S/ {total:.2f}")`. La `f` permite colocar un valor dentro del texto y `.2f` lo muestra con dos decimales.
 
 ```text
 Total: S/ 37.50
@@ -62,7 +68,9 @@ print(f"Total: S/ {total:.2f}")
 
 ## 3. Pide los datos por teclado
 
-Adapta el cálculo anterior para que la persona pueda escribir la cantidad y el precio. Usa `input()` para leerlos, `int()` para la cantidad y `float()` para el precio. En este ejercicio, usa cantidades enteras y escribe el precio con punto decimal.
+Prueba `input("Cantidad: ")`. El programa se queda esperando hasta que escribas algo y pulses **Enter**. `input()` entrega texto. Para hacer la multiplicación, envuelve esa expresión en `int()` y guarda el número entero en `cantidad`.
+
+Haz lo mismo para el precio con `float()`, que acepta números con decimales. Usa un punto decimal e intenta calcular el total con estos datos.
 
 ```text
 Cantidad: 4
@@ -84,4 +92,4 @@ print(f"Total: S/ {total:.2f}")
 
 </details>
 
-Sigue con los ejercicios de variables cuando puedas resolver los tres pasos por tu cuenta. [Ejercicios de variables](01_variables.py) · [Roadmap básico](../../docs/roadmap/basico.md)
+Cuando puedas resolver estos tres pasos, sigue con una lista de notas y aprende a calcular su promedio. Si quieres practicar más con variables primero, tienes ejercicios adicionales. [Siguiente práctica](../../docs/practicas/01-promedio-de-notas.md) · [Ejercicios de variables](01_variables.py)

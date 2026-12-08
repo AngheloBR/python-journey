@@ -4,6 +4,8 @@
 
 **Punto de partida.** Debes poder escribir funciones con parámetros y retorno, usar listas y diccionarios y completar el gestor de notas en memoria. [Roadmap básico](basico.md)
 
+Para empezar, guarda la lista de notas de la práctica básica en un archivo JSON y recupérala en otro programa. [Primera práctica intermedia](../practicas/02-guardar-notas.md)
+
 Esta ruta combina lecciones existentes con trabajo nuevo sobre organización del código y pruebas.
 
 | Módulo | Qué se practica | Cómo comprobarlo |

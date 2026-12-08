@@ -4,7 +4,7 @@
 
 **Punto de partida.** Puedes empezar sin experiencia previa. Primero ejecuta la lección de variables en tu equipo. [Primeros pasos](../primeros-pasos.md)
 
-Completa la primera práctica para comprobar que puedes crear un archivo, ejecutarlo y modificar el resultado con tus propios datos. [Primera práctica guiada](../../01_fundamentos/02_ejercicios/00_primera_practica.md)
+Primero escribe un programa corto para comprobar que puedes crear un archivo, ejecutarlo y cambiar el resultado con tus propios datos. Luego calcula el promedio de una lista de notas en pasos pequeños. [Primera práctica](../../01_fundamentos/02_ejercicios/00_primera_practica.md) · [Práctica de promedio](../practicas/01-promedio-de-notas.md)
 
 Esta ruta define el contenido de la primera entrega. Los enlaces llevan al material que ya existe.
 

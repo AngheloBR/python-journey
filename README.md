@@ -14,13 +14,13 @@
 
 La [guía de primeros pasos](docs/primeros-pasos.md) te lleva desde la instalación de Python hasta tu primera lección en Windows, macOS o Linux. Puedes seguirla con VS Code o con tu editor habitual.
 
-¿Ya puedes ejecutar un archivo `.py`? Escribe tu primer programa con la [práctica guiada de fundamentos](01_fundamentos/02_ejercicios/00_primera_practica.md).
+En cada práctica, ejecuta el ejemplo, cambia un dato y predice qué saldrá antes de volver a ejecutarlo. Si el resultado te sorprende, revisa el paso donde se introdujo esa idea.
 
-| Roadmap | Meta del nivel |
-| --- | --- |
-| [Básico](docs/roadmap/basico.md) | Crear un gestor de notas en memoria. |
-| [Intermedio](docs/roadmap/intermedio.md) | Construir un gestor de estudiantes con JSON y pruebas automatizadas. |
-| [Avanzado](docs/roadmap/avanzado.md) | Empaquetar una herramienta de consola que importe CSV y genere reportes con SQLite. |
+| Nivel | Empieza con esta práctica | Meta del nivel |
+| --- | --- | --- |
+| [Básico](docs/roadmap/basico.md) | [Escribe tu primer programa](01_fundamentos/02_ejercicios/00_primera_practica.md) | Crear un gestor de notas en memoria. |
+| [Intermedio](docs/roadmap/intermedio.md) | [Guarda y recupera tus notas](docs/practicas/02-guardar-notas.md) | Construir un gestor de estudiantes con JSON y pruebas automatizadas. |
+| [Avanzado](docs/roadmap/avanzado.md) | [Lee un archivo de notas fila por fila](docs/practicas/03-leer-notas-csv.md) | Empaquetar una herramienta de consola que importe CSV y genere reportes con SQLite. |
 
 Los roadmaps indican qué material ya existe y qué se propone para cada entrega.
 
