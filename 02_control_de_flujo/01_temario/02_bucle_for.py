@@ -33,17 +33,17 @@ for fruta in frutas:
 # range(inicio, fin, paso) → con saltos
 
 for i in range(5):
-    print(i)        # 0 1 2 3 4
+    print(i)        # 0 1 2 3 4 (uno por línea)
 
 for i in range(1, 6):
-    print(i)        # 1 2 3 4 5
+    print(i)        # 1 2 3 4 5 (uno por línea)
 
 for i in range(0, 11, 2):
-    print(i)        # 0 2 4 6 8 10
+    print(i)        # 0 2 4 6 8 10 (uno por línea)
 
 # Contar hacia atrás
 for i in range(5, 0, -1):
-    print(i)        # 5 4 3 2 1
+    print(i)        # 5 4 3 2 1 (uno por línea)
 
 
 # ─────────────────────────────────────────
@@ -102,6 +102,21 @@ print(f"Suma total: {total}")   # Suma total: 100
 
 
 # ─────────────────────────────────────────
+#  for / else
+# ─────────────────────────────────────────
+# El else de un for se ejecuta si el bucle terminó SIN break.
+# Es útil para búsquedas: "si no lo encontré, haz esto".
+
+buscado = 7
+for numero in numeros:
+    if numero == buscado:
+        print("Encontrado.")
+        break
+else:
+    print(f"{buscado} no está en la lista.")   # 7 no está en la lista.
+
+
+# ─────────────────────────────────────────
 #  Resumen rápido
 # ─────────────────────────────────────────
 #   for item in secuencia:       → itera sobre cualquier secuencia
@@ -109,3 +124,4 @@ print(f"Suma total: {total}")   # Suma total: 100
 #   for i in range(a, b):        → de a hasta b-1
 #   for i in range(a, b, paso):  → con saltos
 #   for i, v in enumerate(lista) → índice + valor
+#   for ... else:                → else si no hubo break

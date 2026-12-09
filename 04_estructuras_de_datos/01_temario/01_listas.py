@@ -95,6 +95,29 @@ print(copia)     # [1, 1, 2, 3, 4, 5, 6, 9]
 
 
 # ─────────────────────────────────────────
+#  ⚠️ Asignar NO copia
+# ─────────────────────────────────────────
+# b = a hace que ambos nombres apunten a la MISMA lista.
+
+a = [1, 2, 3]
+b = a
+b.append(4)
+print(a)   # [1, 2, 3, 4]  ← a también cambió
+
+c = a.copy()      # copia (también sirve a[:] o list(a))
+c.append(5)
+print(a)   # [1, 2, 3, 4]  ← a no cambia
+print(c)   # [1, 2, 3, 4, 5]
+
+# .copy() es una copia superficial: si la lista contiene otras listas,
+# esas internas se comparten. Para copiarlo todo: import copy; copy.deepcopy(x)
+
+# ⚠️ sort() ordena en el lugar y devuelve None
+resultado = [3, 1, 2].sort()
+print(resultado)   # None  → usa sorted() si quieres una lista nueva
+
+
+# ─────────────────────────────────────────
 #  Iterar sobre una lista
 # ─────────────────────────────────────────
 colores = ["rojo", "verde", "azul"]

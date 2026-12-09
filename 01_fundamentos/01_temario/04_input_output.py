@@ -27,7 +27,7 @@ print("Lima", "Perú", "América", sep=" | ")   # Lima | Perú | América
 
 # Cambiar el final de línea con end=
 print("Hola", end=" ")
-print("mundo")    # Hola mundo  (en la misma línea)
+print("mundo")    # la salida completa es: Hola mundo (en la misma línea)
 
 # Por defecto end="\n" que significa salto de línea
 
@@ -52,6 +52,13 @@ print(f"El año que viene tendré {edad + 1} años.")
 # Formato de decimales
 pi = 3.14159
 print(f"Pi aproximado: {pi:.2f}")    # Pi aproximado: 3.14 (2 decimales)
+
+# Truco de depuración (Python 3.8+): {variable=} muestra el nombre y el valor
+print(f"{edad=}")                     # edad=20
+
+# Separador de miles y porcentajes
+print(f"{1234567.891:,.2f}")          # 1,234,567.89
+print(f"{0.256:.1%}")                 # 25.6%
 
 
 # ─────────────────────────────────────────

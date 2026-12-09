@@ -6,12 +6,12 @@
 
 Para empezar, usa las mismas notas en un archivo CSV. Leerás una fila a la vez y harás el cálculo sin guardar toda la tabla en una lista. [Primera práctica avanzada](../practicas/03-leer-notas-csv.md)
 
-Esta ruta amplía las lecciones actuales de generadores y decoradores con empaquetado, persistencia y pruebas de integración.
+Esta ruta amplía las lecciones de generadores, decoradores, gestores de contexto y anotaciones de tipos con empaquetado, persistencia y pruebas de integración.
 
 | Módulo | Qué se practica | Cómo comprobarlo |
 | --- | --- | --- |
-| 1. Iteración y recursos | Iterables, iteradores, generadores, iteración perezosa y gestores de contexto. | Lee un CSV fila por fila y genera un resumen sin cargar el archivo completo en una lista. [Generadores](../../09_avanzado/01_temario/03_generadores.py) |
-| 2. Diseño de interfaces | Anotaciones de tipos, contratos de funciones, composición y decoradores con `functools.wraps`. | Separa el procesamiento de la entrada y la salida. Compara cuándo una función directa y cuándo un decorador facilitan la lectura. [Decoradores](../../09_avanzado/01_temario/02_decoradores.py) |
+| 1. Iteración y recursos | Iterables, iteradores, generadores, iteración perezosa y gestores de contexto. | Lee un CSV fila por fila y genera un resumen sin cargar el archivo completo en una lista. [Generadores](../../09_avanzado/01_temario/03_generadores.py) · [Gestores de contexto](../../09_avanzado/01_temario/04_gestores_de_contexto.py) |
+| 2. Diseño de interfaces | Anotaciones de tipos, contratos de funciones, composición y decoradores con `functools.wraps`. | Separa el procesamiento de la entrada y la salida. Compara cuándo una función directa y cuándo un decorador facilitan la lectura. [Decoradores](../../09_avanzado/01_temario/02_decoradores.py) · [Anotaciones de tipos](../../09_avanzado/01_temario/05_anotaciones_de_tipos.py) |
 | 3. Persistencia y consistencia | SQLite con `sqlite3`, consultas parametrizadas, restricciones y transacciones. | Importa un archivo con una fila inválida y comprueba que la base de datos conserva su estado anterior. |
 | 4. CLI y empaquetado | `argparse`, códigos de salida, `pyproject.toml` y punto de entrada. | Instala el paquete en un entorno limpio y ejecuta su ayuda y un subcomando desde fuera del repositorio. |
 | 5. Verificación y entrega | Pruebas unitarias y de integración, archivos de ejemplo y documentación de instalación. | Prueba los flujos de éxito y error con datos temporales, y repite las instrucciones de instalación en un entorno limpio. |

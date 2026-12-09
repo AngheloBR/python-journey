@@ -99,6 +99,41 @@ print(sumar(3, 5))
 
 
 # ─────────────────────────────────────────
+#  functools.wraps — conservar la identidad de la función
+# ─────────────────────────────────────────
+# Sin wraps, la función decorada "se llama" wrapper y pierde su
+# docstring. Eso confunde a los mensajes de error, a help() y a
+# las herramientas de pruebas. Úsalo SIEMPRE en tus decoradores.
+
+from functools import wraps
+
+def sin_wraps(funcion):
+    def wrapper(*args, **kwargs):
+        return funcion(*args, **kwargs)
+    return wrapper
+
+def con_wraps(funcion):
+    @wraps(funcion)
+    def wrapper(*args, **kwargs):
+        return funcion(*args, **kwargs)
+    return wrapper
+
+@sin_wraps
+def restar(a, b):
+    """Resta b de a."""
+    return a - b
+
+@con_wraps
+def multiplicar(a, b):
+    """Multiplica a por b."""
+    return a * b
+
+print(restar.__name__)        # wrapper    ← se perdió el nombre
+print(multiplicar.__name__)   # multiplicar
+print(multiplicar.__doc__)    # Multiplica a por b.
+
+
+# ─────────────────────────────────────────
 #  Decoradores útiles — ejemplos reales
 # ─────────────────────────────────────────
 
@@ -106,10 +141,11 @@ print(sumar(3, 5))
 import time
 
 def cronometro(funcion):
+    @wraps(funcion)
     def wrapper(*args, **kwargs):
-        inicio = time.time()
+        inicio = time.perf_counter()   # reloj preciso para medir duraciones
         resultado = funcion(*args, **kwargs)
-        fin = time.time()
+        fin = time.perf_counter()
         print(f"{funcion.__name__} tardó {fin - inicio:.4f}s")
         return resultado
     return wrapper
@@ -124,6 +160,7 @@ operacion_lenta()
 
 # 2. Verificar autenticación
 def requiere_login(funcion):
+    @wraps(funcion)
     def wrapper(usuario, *args, **kwargs):
         if not usuario.get("autenticado"):
             print("Acceso denegado. Inicia sesión.")
@@ -137,6 +174,53 @@ def ver_panel(usuario):
 
 ver_panel({"nombre": "Ana", "autenticado": True})
 ver_panel({"nombre": "Luis", "autenticado": False})
+
+
+# ─────────────────────────────────────────
+#  Decoradores con parámetros
+# ─────────────────────────────────────────
+# Si quieres escribir @repetir(3), necesitas un nivel más:
+# una función que recibe el parámetro y DEVUELVE el decorador.
+
+def repetir(veces):
+    def decorador(funcion):
+        @wraps(funcion)
+        def wrapper(*args, **kwargs):
+            resultado = None
+            for _ in range(veces):
+                resultado = funcion(*args, **kwargs)
+            return resultado
+        return wrapper
+    return decorador
+
+@repetir(3)
+def saludar_a(nombre):
+    print(f"Hola, {nombre}")
+
+saludar_a("Ana")
+# Hola, Ana
+# Hola, Ana
+# Hola, Ana
+
+
+# ─────────────────────────────────────────
+#  Decoradores de la biblioteca estándar
+# ─────────────────────────────────────────
+# functools.lru_cache guarda los resultados ya calculados.
+# Convierte el Fibonacci recursivo del módulo 03 en instantáneo.
+
+from functools import lru_cache
+
+@lru_cache(maxsize=None)
+def fibonacci(n):
+    if n <= 1:
+        return n
+    return fibonacci(n - 1) + fibonacci(n - 2)
+
+print(fibonacci(80))   # 23416728348467685
+
+# Otros que ya conoces: @property, @classmethod, @staticmethod,
+# @dataclass y @abstractmethod también son decoradores.
 
 
 # ─────────────────────────────────────────
@@ -158,12 +242,14 @@ def mensaje():
     return "hola mundo"
 
 mensaje()   # **HOLA MUNDO**
+# Se aplican de abajo hacia arriba: negrita(mayusculas(mensaje))
 
 
 # ─────────────────────────────────────────
 #  Resumen rápido
 # ─────────────────────────────────────────
 #   def decorador(func):        → define el decorador
+#       @wraps(func)            → conserva nombre y docstring
 #       def wrapper(*args, **kwargs): → envuelve la función
 #           # código extra
 #           return func(*args, **kwargs)
@@ -171,5 +257,8 @@ mensaje()   # **HOLA MUNDO**
 #
 #   @decorador                  → aplica el decorador
 #   def mi_funcion(): ...
+#
+#   @decorador(param)           → decorador con parámetros (3 niveles)
+#   @lru_cache                  → caché de resultados (functools)
 #
 #   Casos de uso: logging, autenticación, caché, cronómetro

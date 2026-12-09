@@ -34,10 +34,11 @@ def leer_notas(archivo: TextIO) -> Iterator[tuple[int, Nota]]:
             registro_id, estudiante, curso, texto_nota = (fila[campo].strip() for campo in COLUMNAS)
             if not registro_id or not estudiante or not curso:
                 raise ValueError(f"Línea {linea}: el identificador, el estudiante y el curso son obligatorios.")
-            try:
-                nota = int(texto_nota)
-            except ValueError as error:
-                raise ValueError(f"Línea {linea}: la nota debe ser un entero entre 0 y 20.") from error
+            # int() también acepta "1_6", "+16" o dígitos de otros alfabetos;
+            # en un CSV de notas solo admitimos dígitos ASCII.
+            if not (texto_nota.isascii() and texto_nota.isdigit()):
+                raise ValueError(f"Línea {linea}: la nota debe ser un entero entre 0 y 20.")
+            nota = int(texto_nota)
             if not 0 <= nota <= 20:
                 raise ValueError(f"Línea {linea}: la nota debe ser un entero entre 0 y 20.")
 

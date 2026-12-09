@@ -31,7 +31,7 @@
 # ─────────────────────────────────────────
 # Siempre cierra el archivo con close() o usa with.
 
-archivo = open("notas.txt", "w")
+archivo = open("notas.txt", "w", encoding="utf-8")
 archivo.write("Primera línea\n")
 archivo.write("Segunda línea\n")
 archivo.write("Tercera línea\n")
@@ -43,7 +43,7 @@ archivo.close()
 # ─────────────────────────────────────────
 # Cierra el archivo automáticamente al salir del bloque.
 
-with open("notas.txt", "w") as archivo:
+with open("notas.txt", "w", encoding="utf-8") as archivo:
     archivo.write("Primera línea\n")
     archivo.write("Segunda línea\n")
     archivo.write("Tercera línea\n")
@@ -58,17 +58,17 @@ with open("notas.txt", "w") as archivo:
 # readline()  → lee una sola línea
 # readlines() → lee todas las líneas como lista
 
-with open("notas.txt", "r") as archivo:
+with open("notas.txt", "r", encoding="utf-8") as archivo:
     contenido = archivo.read()
     print(contenido)
 
 # Leer línea por línea (eficiente para archivos grandes)
-with open("notas.txt", "r") as archivo:
+with open("notas.txt", "r", encoding="utf-8") as archivo:
     for linea in archivo:
-        print(linea.strip())   # strip() elimina el \n
+        print(linea.rstrip("\n"))   # quita solo el salto de línea final
 
 # readlines() → lista de líneas
-with open("notas.txt", "r") as archivo:
+with open("notas.txt", "r", encoding="utf-8") as archivo:
     lineas = archivo.readlines()
     print(lineas)   # ['Primera línea\n', 'Segunda línea\n', ...]
 
@@ -76,7 +76,7 @@ with open("notas.txt", "r") as archivo:
 # ─────────────────────────────────────────
 #  Agregar contenido sin sobreescribir
 # ─────────────────────────────────────────
-with open("notas.txt", "a") as archivo:
+with open("notas.txt", "a", encoding="utf-8") as archivo:
     archivo.write("Cuarta línea\n")
 
 
@@ -85,7 +85,7 @@ with open("notas.txt", "a") as archivo:
 # ─────────────────────────────────────────
 lineas = ["manzana\n", "pera\n", "uva\n"]
 
-with open("frutas.txt", "w") as archivo:
+with open("frutas.txt", "w", encoding="utf-8") as archivo:
     archivo.writelines(lineas)
 
 
@@ -93,7 +93,7 @@ with open("frutas.txt", "w") as archivo:
 #  Manejo de errores al abrir archivos
 # ─────────────────────────────────────────
 try:
-    with open("no_existe.txt", "r") as archivo:
+    with open("no_existe.txt", "r", encoding="utf-8") as archivo:
         print(archivo.read())
 except FileNotFoundError:
     print("El archivo no existe.")
@@ -103,13 +103,36 @@ except FileNotFoundError:
 #  encoding — caracteres especiales
 # ─────────────────────────────────────────
 # Siempre especifica encoding="utf-8" para evitar problemas
-# con tildes, ñ y otros caracteres especiales.
+# con tildes, ñ y otros caracteres especiales. Por eso todos los
+# ejemplos de este archivo lo usan: sin él, Windows puede usar otra
+# codificación y las tildes se rompen al abrir el archivo en otro equipo.
 
 with open("español.txt", "w", encoding="utf-8") as archivo:
     archivo.write("Ñoño con tíldes y todo\n")
 
 with open("español.txt", "r", encoding="utf-8") as archivo:
     print(archivo.read())
+
+
+# ─────────────────────────────────────────
+#  pathlib — rutas modernas
+# ─────────────────────────────────────────
+# Path representa una ruta y funciona igual en Windows, macOS y Linux.
+# Para archivos pequeños, read_text() y write_text() evitan el open().
+
+from pathlib import Path
+
+ruta = Path("frutas.txt")
+print(ruta.exists())                     # True
+print(ruta.suffix)                       # .txt
+texto = ruta.read_text(encoding="utf-8")
+print(texto.splitlines())                # ['manzana', 'pera', 'uva']
+
+carpeta = Path("datos_practica")
+carpeta.mkdir(exist_ok=True)             # no falla si ya existe
+destino = carpeta / "copia.txt"          # / une rutas
+destino.write_text(texto, encoding="utf-8")
+print(destino)                           # datos_practica/copia.txt (en Windows: datos_practica\copia.txt)
 
 
 # ─────────────────────────────────────────
@@ -125,3 +148,6 @@ with open("español.txt", "r", encoding="utf-8") as archivo:
 #   f.write(texto)           → escribir texto
 #   f.writelines(lista)      → escribir lista
 #   encoding="utf-8"         → siempre usarlo
+#   Path("ruta")             → rutas con pathlib
+#   ruta.read_text()         → leer un archivo pequeño
+#   ruta.write_text(texto)   → escribir un archivo pequeño

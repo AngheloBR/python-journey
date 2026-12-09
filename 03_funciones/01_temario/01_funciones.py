@@ -123,6 +123,49 @@ print(sumar(3, 4))  # 7
 def doblar(x):
     return x * 2
 
+# ⚠️ La guía de estilo PEP 8 recomienda usar def en vez de asignar
+# una lambda a un nombre. Las lambdas brillan como argumento corto:
+palabras = ["pera", "kiwi", "manzana"]
+print(sorted(palabras, key=lambda p: len(p)))   # ['pera', 'kiwi', 'manzana']
+
+
+# ─────────────────────────────────────────
+#  ⚠️ Trampa clásica: valores por defecto mutables
+# ─────────────────────────────────────────
+# El valor por defecto se crea UNA sola vez, al definir la función.
+# Si es una lista, todas las llamadas comparten la misma lista.
+
+def agregar_mal(item, lista=[]):
+    lista.append(item)
+    return lista
+
+print(agregar_mal("a"))   # ['a']
+print(agregar_mal("b"))   # ['a', 'b']  ← ¡sorpresa!
+
+# Solución: usa None y crea la lista dentro.
+def agregar_bien(item, lista=None):
+    if lista is None:
+        lista = []
+    lista.append(item)
+    return lista
+
+print(agregar_bien("a"))  # ['a']
+print(agregar_bien("b"))  # ['b']
+
+
+# ─────────────────────────────────────────
+#  Argumentos por nombre y docstrings
+# ─────────────────────────────────────────
+# Puedes pasar argumentos por nombre, en cualquier orden.
+# Un docstring (texto entre triples comillas) documenta la función;
+# lo puedes leer con help(nombre_funcion).
+
+def presentar(nombre, ciudad):
+    """Devuelve una frase de presentación."""
+    return f"{nombre} vive en {ciudad}."
+
+print(presentar(ciudad="Lima", nombre="Ana"))   # Ana vive en Lima.
+
 
 # ─────────────────────────────────────────
 #  Resumen rápido
@@ -134,3 +177,4 @@ def doblar(x):
 #   def nombre(*args):         → múltiples argumentos (tupla)
 #   def nombre(**kwargs):      → argumentos con nombre (diccionario)
 #   lambda x: expresion        → función anónima de una línea
+#   def f(lista=None):         → nunca uses [] o {} como valor por defecto

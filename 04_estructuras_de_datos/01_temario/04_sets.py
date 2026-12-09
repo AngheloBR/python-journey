@@ -13,7 +13,7 @@
 # Es útil para eliminar duplicados y operaciones matemáticas de conjuntos.
 
 frutas = {"manzana", "pera", "uva", "manzana"}
-print(frutas)        # {'pera', 'uva', 'manzana'} — sin duplicados
+print(frutas)        # {'pera', 'uva', 'manzana'} — sin duplicados (el orden puede variar)
 print(type(frutas))  # <class 'set'>
 
 vacio = set()   # ⚠️ {} crea un diccionario vacío, no un set
@@ -81,7 +81,11 @@ print(a.symmetric_difference(b))      # igual
 # ─────────────────────────────────────────
 lista_con_duplicados = [1, 2, 2, 3, 4, 4, 4, 5]
 sin_duplicados = list(set(lista_con_duplicados))
-print(sin_duplicados)   # [1, 2, 3, 4, 5]
+print(sin_duplicados)   # [1, 2, 3, 4, 5] ⚠️ un set no garantiza el orden
+
+# Si necesitas conservar el orden original, usa un diccionario:
+nombres = ["Luis", "Ana", "Luis", "Bea", "Ana"]
+print(list(dict.fromkeys(nombres)))   # ['Luis', 'Ana', 'Bea']
 
 
 # ─────────────────────────────────────────
@@ -108,4 +112,5 @@ print(a.isdisjoint({6, 7, 8}))  # True → no tienen elementos en común
 #   a - b              → diferencia
 #   a ^ b              → diferencia simétrica
 #   x in set           → verificar pertenencia
-#   list(set(lista))   → eliminar duplicados de una lista
+#   list(set(lista))   → eliminar duplicados (sin orden)
+#   list(dict.fromkeys(lista)) → eliminar duplicados conservando el orden

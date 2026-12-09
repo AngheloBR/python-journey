@@ -5,7 +5,7 @@
 
 <br>
 
-[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
 [![Author](https://img.shields.io/badge/Author-AngheloBR-6366f1?style=flat-square)](https://github.com/AngheloBR)
 [![Status](https://img.shields.io/badge/Status-In%20Progress-f59e0b?style=flat-square)]()
@@ -76,14 +76,14 @@ python-journey/
 | # | Module | Topics |
 |---|--------|--------|
 | 01 | **Fundamentos** | Variables, data types, operators, input/output |
-| 02 | **Control de flujo** | if/elif/else, for, while, break, continue, pass |
-| 03 | **Funciones** | Definition, parameters, return, args/kwargs, lambda |
+| 02 | **Control de flujo** | if/elif/else, match/case, for, while, break, continue, pass |
+| 03 | **Funciones** | Definition, parameters, return, args/kwargs, lambda, scope (LEGB), recursion |
 | 04 | **Estructuras de datos** | Lists, tuples, dictionaries, sets |
-| 05 | **POO** | Classes, objects, inheritance, polymorphism, encapsulation |
-| 06 | **Archivos** | Read/write files, CSV, JSON |
+| 05 | **POO** | Classes, objects, dataclasses, inheritance, polymorphism, ABCs, encapsulation |
+| 06 | **Archivos** | Read/write files, pathlib, CSV, JSON |
 | 07 | **Excepciones** | try/except/finally, custom exceptions |
 | 08 | **Módulos** | import, pip, virtual environments |
-| 09 | **Avanzado** | Comprehensions, decorators, generators |
+| 09 | **Avanzado** | Comprehensions, decorators, generators, context managers, type hints |
 
 Finish each level with its own project. The guides are in Spanish. [Basic grade manager](proyectos/gestor-notas/README.md) · [Intermediate JSON student manager](proyectos/gestor-estudiantes/README.md) · [Advanced CSV and SQLite reports](proyectos/reportes-notas/README.md)
 
@@ -98,7 +98,7 @@ The original student manager is available as historical material. [Original proj
 
 ### Requirements
 
-- Python 3.10 or higher
+- Python 3.11 or higher (3.13+ recommended; 3.10 reached end of life in October 2026)
 - Any code editor (VS Code recommended)
 
 ### Author
@@ -150,14 +150,14 @@ python-journey/
 | # | Módulo | Temas |
 |---|--------|-------|
 | 01 | **Fundamentos** | Variables, tipos de datos, operadores, input/output |
-| 02 | **Control de flujo** | if/elif/else, for, while, break, continue, pass |
-| 03 | **Funciones** | Definición, parámetros, retorno, args/kwargs, lambda |
+| 02 | **Control de flujo** | if/elif/else, match/case, for, while, break, continue, pass |
+| 03 | **Funciones** | Definición, parámetros, retorno, args/kwargs, lambda, alcance (LEGB), recursividad |
 | 04 | **Estructuras de datos** | Listas, tuplas, diccionarios, sets |
-| 05 | **POO** | Clases, objetos, herencia, polimorfismo, encapsulamiento |
-| 06 | **Archivos** | Leer/escribir archivos, CSV, JSON |
-| 07 | **Excepciones** | try/except/finally, excepciones personalizadas |
+| 05 | **POO** | Clases, objetos, dataclasses, herencia, polimorfismo, clases abstractas, encapsulamiento |
+| 06 | **Archivos** | Leer/escribir archivos, pathlib, CSV, JSON |
+| 07 | **Excepciones** | try/except/else/finally, raise ... from, excepciones personalizadas |
 | 08 | **Módulos** | import, pip, entornos virtuales |
-| 09 | **Avanzado** | Comprehensions, decoradores, generadores |
+| 09 | **Avanzado** | Comprehensions, decoradores, generadores, gestores de contexto, anotaciones de tipos |
 
 Cada nivel termina con un proyecto guiado. [Básico · Gestor de notas](proyectos/gestor-notas/README.md) · [Intermedio · Gestor de estudiantes con JSON](proyectos/gestor-estudiantes/README.md) · [Avanzado · Reportes con CSV y SQLite](proyectos/reportes-notas/README.md)
 
@@ -172,7 +172,7 @@ El primer gestor de estudiantes se conserva como material histórico. [Proyecto 
 
 ### Requisitos
 
-- Python 3.10 o superior
+- Python 3.11 o superior (se recomienda 3.13 o más reciente; 3.10 dejó de recibir soporte en octubre de 2026)
 - Cualquier editor de código (se recomienda VS Code)
 
 ### Autor

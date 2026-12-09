@@ -99,10 +99,34 @@ print(total)   # 15
 
 
 # ─────────────────────────────────────────
+#  Funciones anidadas y nonlocal
+# ─────────────────────────────────────────
+# Python busca un nombre en este orden (regla LEGB):
+#   L → Local, E → Enclosing (función que contiene a otra),
+#   G → Global, B → Built-in (print, len...).
+# Para MODIFICAR una variable de la función externa, usa nonlocal.
+# Esta idea es la base de los decoradores (módulo 09).
+
+def crear_contador():
+    cuenta = 0
+    def siguiente():
+        nonlocal cuenta
+        cuenta += 1
+        return cuenta
+    return siguiente
+
+contar = crear_contador()
+print(contar())   # 1
+print(contar())   # 2
+
+
+# ─────────────────────────────────────────
 #  Resumen rápido
 # ─────────────────────────────────────────
 #   Local  → variable creada dentro de una función
 #   Global → variable creada fuera de toda función
 #   global → palabra clave para modificar una global desde una función
+#   nonlocal → modificar una variable de la función externa
+#   LEGB   → orden de búsqueda: Local, Enclosing, Global, Built-in
 #
 #   Regla de oro: prefiere parámetros y return sobre variables globales

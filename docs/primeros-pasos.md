@@ -4,7 +4,7 @@ Vas a instalar Python, abrir el repositorio y ejecutar tu primer archivo `.py`. 
 
 ## 1. Instala Python
 
-El material actual pide Python 3.10 o superior. Si estás instalando Python por primera vez, elige una versión estable con soporte desde la página oficial. [Descargas de Python](https://www.python.org/downloads/)
+El material actual pide Python 3.11 o superior. Python 3.10 dejó de recibir actualizaciones de seguridad el 1 de octubre de 2026. Si estás instalando Python por primera vez, elige la versión estable más reciente desde la página oficial. [Descargas de Python](https://www.python.org/downloads/)
 
 ### Windows
 
@@ -34,7 +34,7 @@ Abre la terminal y comprueba si ya tienes una versión compatible.
 python3 --version
 ```
 
-Si el comando falta o muestra una versión anterior a 3.10, consulta la documentación de tu distribución para instalar una versión compatible con su gestor de paquetes. En Ubuntu o Debian que ofrezcan una versión compatible, puedes instalar los paquetes `python3` y `python3-venv` con APT. [Guía de Python para Unix](https://docs.python.org/3/using/unix.html)
+Si el comando falta o muestra una versión anterior a 3.11, consulta la documentación de tu distribución para instalar una versión compatible con su gestor de paquetes. En Ubuntu o Debian que ofrezcan una versión compatible, puedes instalar los paquetes `python3` y `python3-venv` con APT. [Guía de Python para Unix](https://docs.python.org/3/using/unix.html)
 
 ## 2. Descarga el curso
 

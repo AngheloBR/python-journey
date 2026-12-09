@@ -54,7 +54,8 @@ try:
     print(obtener_valor(datos, "nombre"))
     print(obtener_valor(datos, "email"))
 except KeyError as e:
-    print(f"Error: {e}")
+    # str(e) de un KeyError añade comillas extra; e.args[0] es el mensaje limpio.
+    print(f"Error: {e.args[0]}")
 
 
 # ─────────────────────────────────────────

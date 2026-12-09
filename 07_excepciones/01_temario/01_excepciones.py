@@ -24,7 +24,7 @@
 # KeyError           → clave no existe en diccionario
 # FileNotFoundError  → archivo no encontrado
 # AttributeError     → atributo no existe
-# ImportError        → módulo no encontrado
+# ModuleNotFoundError → módulo no encontrado (subclase de ImportError)
 
 
 # ─────────────────────────────────────────
@@ -78,13 +78,18 @@ else:
 # ─────────────────────────────────────────
 #  finally — siempre se ejecuta
 # ─────────────────────────────────────────
+archivo = None
 try:
-    archivo = open("datos.txt", "r")
+    archivo = open("datos.txt", "r", encoding="utf-8")
     contenido = archivo.read()
 except FileNotFoundError:
     print("El archivo no existe.")
 finally:
+    if archivo is not None:
+        archivo.close()             # liberar el recurso pase lo que pase
     print("Operación terminada.")   # se ejecuta siempre
+
+# En la práctica, with open(...) hace este finally por ti.
 
 
 # ─────────────────────────────────────────
@@ -141,6 +146,35 @@ except SaldoInsuficiente as e:
 
 
 # ─────────────────────────────────────────
+#  raise ... from — encadenar excepciones
+# ─────────────────────────────────────────
+# Cuando conviertes un error técnico en uno con más contexto,
+# usa "from" para conservar la causa original en el traceback.
+
+def leer_edad(texto):
+    try:
+        return int(texto)
+    except ValueError as error:
+        raise ValueError(f"Edad inválida: {texto!r}") from error
+
+try:
+    leer_edad("veinte")
+except ValueError as e:
+    print(e)              # Edad inválida: 'veinte'
+    print(repr(e.__cause__))  # ValueError("invalid literal for int() with base 10: 'veinte'")
+
+
+# ─────────────────────────────────────────
+#  Buenas prácticas
+# ─────────────────────────────────────────
+# ✅ Captura excepciones concretas (ValueError, KeyError...).
+# ❌ Evita "except:" o "except Exception:" sin más: ocultan errores
+#    de programación (como un NameError por un typo).
+# ✅ Pon en el try solo la línea que puede fallar.
+# ✅ Valida con raise en tus funciones y decide qué mostrar en el menú.
+
+
+# ─────────────────────────────────────────
 #  Resumen rápido
 # ─────────────────────────────────────────
 #   try:                  → bloque que puede fallar
@@ -150,4 +184,5 @@ except SaldoInsuficiente as e:
 #   else:                 → se ejecuta si NO hubo error
 #   finally:              → se ejecuta SIEMPRE
 #   raise Error("msg")    → lanzar error manualmente
+#   raise Nuevo(...) from e → conservar la causa original
 #   class MiError(Exception): → excepción personalizada

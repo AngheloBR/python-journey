@@ -74,7 +74,7 @@ if temperatura < 36 or temperatura > 37.5:
 
 usuario = "admin"
 
-if not usuario == "bloqueado":
+if usuario != "bloqueado":   # más legible que: not usuario == "bloqueado"
     print("Acceso permitido.")
 
 
@@ -110,6 +110,36 @@ print(estado)   # mayor
 
 
 # ─────────────────────────────────────────
+#  Comparaciones encadenadas
+# ─────────────────────────────────────────
+# Python permite escribir rangos como en matemáticas.
+
+nota = 15
+if 0 <= nota <= 20:          # equivale a: nota >= 0 and nota <= 20
+    print("Nota válida.")
+
+
+# ─────────────────────────────────────────
+#  match / case (Python 3.10+)
+# ─────────────────────────────────────────
+# Compara un valor contra varios patrones. Es más legible que
+# una cadena larga de elif cuando comparas contra valores fijos.
+# case _ es el caso "por defecto" (como el else).
+
+comando = "salir"
+
+match comando:
+    case "hola":
+        print("¡Hola!")
+    case "ayuda" | "?":          # | → cualquiera de los dos
+        print("Comandos: hola, ayuda, salir")
+    case "salir":
+        print("Hasta luego.")
+    case _:
+        print("Comando desconocido.")
+
+
+# ─────────────────────────────────────────
 #  Ejemplo práctico
 # ─────────────────────────────────────────
 # hora = int(input("¿Qué hora es? (0-23) "))
@@ -136,3 +166,5 @@ print(estado)   # mayor
 #   not  → invierte la condición
 #
 #   x if condicion else y  → ternario (una línea)
+#   0 <= x <= 20           → comparación encadenada
+#   match valor: case ... → comparar contra patrones

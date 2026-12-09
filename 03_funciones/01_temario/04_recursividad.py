@@ -80,7 +80,12 @@ def fibonacci(n):
 
 for i in range(10):
     print(fibonacci(i), end=" ")
+print()   # salto de línea final
 # 0 1 1 2 3 5 8 13 21 34
+
+# ⚠️ Esta versión recalcula los mismos valores muchas veces:
+# fibonacci(35) tarda segundos. En el módulo 09 verás cómo
+# functools.lru_cache guarda resultados y lo vuelve instantáneo.
 
 
 # ─────────────────────────────────────────

@@ -22,6 +22,13 @@ class PruebasDeLectura(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Línea 1"):
             list(leer_notas(archivo))
 
+    def test_rechaza_notas_que_int_aceptaria_pero_no_son_digitos(self):
+        for texto in ("1_6", "+16", "-0", "１６", "16.0", ""):
+            with self.subTest(texto=texto):
+                archivo = StringIO(ENCABEZADO + f"n1,Ana,Matemática,{texto}\n")
+                with self.assertRaisesRegex(ValueError, "Línea 2"):
+                    list(leer_notas(archivo))
+
     def test_informa_el_numero_de_linea_con_columnas_de_mas(self):
         archivo = StringIO(ENCABEZADO + "n1,Ana,Matemática,16,extra\n")
         with self.assertRaisesRegex(ValueError, "Línea 2"):

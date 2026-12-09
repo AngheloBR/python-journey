@@ -33,7 +33,26 @@ print(next(gen))     # 3
 # Iterar con for — la forma más común
 for numero in contar_hasta(5):
     print(numero, end=" ")
+print()
 # 1 2 3 4 5
+
+
+# ─────────────────────────────────────────
+#  Iterables e iteradores — lo que hay debajo del for
+# ─────────────────────────────────────────
+# Un ITERABLE es algo que se puede recorrer (lista, str, dict...).
+# iter() le pide un ITERADOR, que entrega valores con next()
+# y lanza StopIteration cuando se acaba. El for hace esto por ti.
+# Un generador es un iterador: se consume UNA sola vez.
+
+iterador = iter(["a", "b"])
+print(next(iterador))   # a
+print(next(iterador))   # b
+# next(iterador)        # ❌ StopIteration
+
+gen = contar_hasta(3)
+print(list(gen))   # [1, 2, 3]
+print(list(gen))   # []  ← ya se consumió
 
 
 # ─────────────────────────────────────────
@@ -64,7 +83,12 @@ def numeros_infinitos(inicio=0):
 gen = numeros_infinitos()
 for _ in range(5):
     print(next(gen), end=" ")
+print()
 # 0 1 2 3 4
+
+# itertools.islice toma los primeros n sin escribir el bucle
+from itertools import islice
+print(list(islice(numeros_infinitos(10), 3)))   # [10, 11, 12]
 
 
 # ─────────────────────────────────────────
@@ -79,7 +103,7 @@ for _ in range(5):
 def leer_lineas(ruta):
     with open(ruta, encoding="utf-8") as f:
         for linea in f:
-            yield linea.strip()
+            yield linea.rstrip("\n")
 
 # for linea in leer_lineas("archivo_enorme.txt"):
 #     print(linea)
@@ -106,6 +130,7 @@ pipeline = al_cuadrado(solo_pares(numeros(10)))
 
 for valor in pipeline:
     print(valor, end=" ")
+print()
 # 4 16 36 64 100
 
 
@@ -133,6 +158,8 @@ print(gen.send(5))    # 35
 #   yield valor          → pausa y entrega el valor
 #   next(gen)            → obtener el siguiente valor
 #   for x in gen:        → iterar sobre el generador
+#   iter(x) / next(it)   → protocolo de iteración
 #   (x for x in ...)     → generator expression
+#   islice(gen, n)       → tomar n valores (itertools)
 #   Ventaja principal    → eficiencia de memoria
 #   Uso ideal            → grandes volúmenes de datos, streams, pipelines

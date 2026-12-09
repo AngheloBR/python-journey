@@ -10,7 +10,8 @@
 # ─────────────────────────────────────────
 # Son una forma compacta y pythónica de crear
 # listas, diccionarios y sets en una sola línea.
-# Más legibles y eficientes que un bucle for equivalente.
+# Suelen ser más legibles (y algo más rápidas) que un bucle for
+# equivalente, siempre que la lógica sea sencilla.
 
 
 # ─────────────────────────────────────────
@@ -65,8 +66,8 @@ print(aprobados)   # {'Ana': 18, 'María': 16}
 # ─────────────────────────────────────────
 # Sintaxis: {expresion for item in iterable}
 
-letras = {letra.lower() for letra in "Python Journey"}
-print(letras)   # conjunto de letras únicas sin espacios
+letras = {letra.lower() for letra in "Python Journey" if letra != " "}
+print(letras)   # letras únicas sin el espacio (el orden puede variar)
 
 
 # ─────────────────────────────────────────
@@ -77,12 +78,24 @@ print(letras)   # conjunto de letras únicas sin espacios
 # Ideal para grandes volúmenes de datos.
 
 generador = (x ** 2 for x in range(1, 6))
-print(generador)          # <generator object ...>
+print(generador)          # <generator object <genexpr> at 0x...>
 print(list(generador))    # [1, 4, 9, 16, 25]
 
 # Muy útil con sum(), max(), min()
 total = sum(x ** 2 for x in range(1, 101))
 print(total)   # 338350
+
+
+# ─────────────────────────────────────────
+#  Condicional en la expresión vs filtro
+# ─────────────────────────────────────────
+# El if al FINAL filtra (quita elementos).
+# El if/else al INICIO transforma (todos los elementos quedan).
+
+notas = [12, 8, 16, 10]
+print([n for n in notas if n >= 11])                       # [12, 16]
+print(["aprobado" if n >= 11 else "desaprobado" for n in notas])
+# ['aprobado', 'desaprobado', 'aprobado', 'desaprobado']
 
 
 # ─────────────────────────────────────────

@@ -53,7 +53,7 @@ print(fact(5))     # 120
 import random
 
 print(random.randint(1, 10))        # entero aleatorio entre 1 y 10
-print(random.random())              # float entre 0.0 y 1.0
+print(random.random())              # float desde 0.0 hasta antes de 1.0
 print(random.choice(["a", "b", "c"]))  # elemento aleatorio
 lista = [1, 2, 3, 4, 5]
 random.shuffle(lista)
@@ -63,10 +63,10 @@ print(lista)                        # lista mezclada
 from datetime import datetime, date
 
 ahora = datetime.now()
-print(ahora)                              # 2024-01-15 14:30:00
-print(ahora.strftime("%d/%m/%Y %H:%M"))  # 15/01/2024 14:30
+print(ahora)                              # p. ej. 2024-01-15 14:30:00.123456
+print(ahora.strftime("%d/%m/%Y %H:%M"))  # p. ej. 15/01/2024 14:30
 hoy = date.today()
-print(hoy)                               # 2024-01-15
+print(hoy)                               # p. ej. 2024-01-15
 
 # os — sistema operativo
 import os
@@ -116,12 +116,18 @@ print("Pasó 1 segundo.")
 # Se ejecuta desde la terminal, no desde Python.
 #
 # Comandos principales:
-#   pip install requests        → instalar
-#   pip uninstall requests      → desinstalar
-#   pip list                    → listar instalados
-#   pip show requests           → info de un paquete
-#   pip freeze > requirements.txt → exportar dependencias
-#   pip install -r requirements.txt → instalar desde archivo
+# Usa "python -m pip" (o "py -m pip" en Windows): así instalas en el
+# mismo Python que vas a ejecutar, no en otro que esté en el PATH.
+#
+#   python -m pip install requests        → instalar
+#   python -m pip uninstall requests      → desinstalar
+#   python -m pip list                    → listar instalados
+#   python -m pip show requests           → info de un paquete
+#   python -m pip freeze > requirements.txt → exportar dependencias
+#   python -m pip install -r requirements.txt → instalar desde archivo
+#
+# Instala paquetes dentro de un entorno virtual (abajo), no en el
+# Python del sistema.
 
 
 # ─────────────────────────────────────────
@@ -131,10 +137,14 @@ print("Pasó 1 segundo.")
 # Así evitas conflictos entre versiones de paquetes.
 #
 # Crear y activar:
-#   python -m venv env          → crear entorno
-#   source env/bin/activate     → activar (Linux/Mac)
-#   env\Scripts\activate        → activar (Windows)
-#   deactivate                  → desactivar
+#   python3 -m venv .venv            → crear entorno (macOS/Linux)
+#   py -3 -m venv .venv              → crear entorno (Windows)
+#   source .venv/bin/activate        → activar (macOS/Linux)
+#   .venv\Scripts\Activate.ps1       → activar (Windows PowerShell)
+#   deactivate                       → desactivar
+#
+# El nombre .venv es la convención más usada; ya está en .gitignore
+# para que el entorno no se suba al repositorio.
 #
 # Una vez activado, pip instala solo en ese entorno.
 
@@ -160,6 +170,6 @@ if __name__ == "__main__":
 #   from modulo import func    → importar específico
 #   import modulo as alias     → con alias
 #   math, random, datetime, os, sys, time → stdlib útiles
-#   pip install paquete        → instalar externo
-#   python -m venv env         → crear entorno virtual
+#   python -m pip install paquete → instalar externo
+#   python -m venv .venv       → crear entorno virtual
 #   if __name__ == "__main__": → solo al ejecutar directo

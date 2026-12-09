@@ -51,7 +51,7 @@ def calcular_area(base, altura):
     return base * altura
 
 print(calcular_area(5, 3))    # 15
-print(calcular_area(-2, 3))   # error
+print(calcular_area(-2, 3))   # muestra el error y luego None
 
 
 # ─────────────────────────────────────────

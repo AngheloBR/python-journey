@@ -19,6 +19,8 @@
 print(abs(-10))        # 10  → valor absoluto
 print(round(3.7))      # 4   → redondea al entero más cercano
 print(round(3.14159, 2))  # 3.14 → redondea a 2 decimales
+print(round(2.5))      # 2   ⚠️ los empates van al par más cercano
+print(round(3.5))      # 4      ("redondeo bancario")
 print(max(3, 7, 1, 9, 4))  # 9  → el mayor
 print(min(3, 7, 1, 9, 4))  # 1  → el menor
 print(sum([10, 20, 30]))   # 60 → suma de una lista
@@ -97,7 +99,7 @@ print(list(range(5)))        # [0, 1, 2, 3, 4]
 print(type("hola"))          # <class 'str'>
 print(isinstance(42, int))   # True
 print(isinstance("hi", int)) # False
-print(id(42))                # dirección en memoria
+print(id(42))                # número que identifica al objeto (cambia en cada ejecución)
 
 
 # ─────────────────────────────────────────
@@ -108,7 +110,7 @@ print(id(42))                # dirección en memoria
 #   max/min()    → mayor/menor
 #   sum()        → suma
 #   len()        → longitud
-#   sorted()     → ordenar (devuelve nueva lista)
+#   sorted()     → ordenar (devuelve nueva lista; lista.sort() devuelve None)
 #   reversed()   → invertir
 #   enumerate()  → índice + valor
 #   zip()        → combinar secuencias

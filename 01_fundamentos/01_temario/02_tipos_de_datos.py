@@ -11,7 +11,8 @@
 # Cada valor en Python tiene un tipo. El tipo define qué clase
 # de información guarda y qué operaciones puedes hacer con ella.
 
-# Los tipos básicos (primitivos) en Python son:
+# Los tipos básicos en Python son los siguientes.
+# (En Python todo es un objeto, incluso los números: no hay "primitivos" como en Java.)
 #   str   → texto
 #   int   → número entero
 #   float → número decimal
@@ -116,12 +117,20 @@ precio_texto = "19.99"
 precio_real = float(precio_texto)
 print(precio_real + 0.01)  # 20.0
 
+# ⚠️ Los float son aproximados (se guardan en binario):
+print(0.1 + 0.2)           # 0.30000000000000004
+print(round(0.1 + 0.2, 2)) # 0.3  → redondea al mostrar o comparar
+
 edad = 21
 edad_texto = str(edad)
 print("Tengo " + edad_texto + " años")   # Tengo 21 años
 
 # ⚠️ No todo se puede convertir
-# int("hola")  → esto lanza un error
+# int("hola")  → lanza ValueError (lo manejarás en el módulo 07)
+
+# bool() de cualquier valor "vacío" es False; lo demás es True
+print(bool(0), bool(""), bool([]))   # False False False
+print(bool(5), bool("0"), bool(" ")) # True True True  ← ¡"0" es texto no vacío!
 
 
 # ─────────────────────────────────────────

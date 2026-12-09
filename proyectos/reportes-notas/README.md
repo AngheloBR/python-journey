@@ -6,7 +6,7 @@ Si necesitas repasar el recorrido de un CSV antes de empezar, haz primero la pr�
 
 ## Prueba la herramienta terminada
 
-Abre una terminal dentro de `proyectos/reportes-notas`. Usa Python 3.10 o superior y los comandos de tu sistema. `.venv` es el entorno donde instalarás tu copia de la herramienta.
+Abre una terminal dentro de `proyectos/reportes-notas`. Usa Python 3.11 o superior y los comandos de tu sistema. `.venv` es el entorno donde instalarás tu copia de la herramienta.
 
 | Qué hacer | Windows (PowerShell) | macOS o Linux |
 | --- | --- | --- |
@@ -168,7 +168,7 @@ build-backend = "setuptools.build_meta"
 name = "python-journey-notas"
 version = "0.1.0"
 description = "Importa notas desde CSV y genera reportes por curso con SQLite."
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 
 [project.scripts]
 notas = "journey_notas.cli:main"

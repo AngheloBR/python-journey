@@ -10,7 +10,8 @@
 # ─────────────────────────────────────────
 # Un diccionario es una colección de pares clave:valor.
 # Cada clave es única y se usa para acceder a su valor.
-# Son mutables y no tienen orden garantizado (desde Python 3.7 sí mantienen orden de inserción).
+# Son mutables y mantienen el orden en que insertaste las claves
+# (garantizado desde Python 3.7).
 
 persona = {
     "nombre": "Ana",
@@ -81,6 +82,18 @@ for clave, valor in alumno.items():
 
 
 # ─────────────────────────────────────────
+#  Agrupar con setdefault()
+# ─────────────────────────────────────────
+# Patrón muy común: agrupar valores en listas por clave.
+
+registros = [("matemática", 12), ("historia", 20), ("matemática", 16)]
+por_curso = {}
+for curso, nota in registros:
+    por_curso.setdefault(curso, []).append(nota)
+print(por_curso)   # {'matemática': [12, 16], 'historia': [20]}
+
+
+# ─────────────────────────────────────────
 #  Diccionarios anidados
 # ─────────────────────────────────────────
 estudiantes = {
@@ -118,3 +131,4 @@ print(aprobados)   # {'Ana': 18, 'María': 16}
 #   dic.items()            → pares clave:valor
 #   "clave" in dic         → verificar existencia
 #   {k: v for k, v in ...} → dict comprehension
+#   dic.setdefault(k, [])  → devuelve el valor o crea uno por defecto

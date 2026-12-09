@@ -27,7 +27,8 @@ class Animal:
         self.nombre = nombre
 
     def hablar(self):
-        pass
+        # Obliga a cada clase hija a implementar su versión.
+        raise NotImplementedError("Cada animal debe definir hablar().")
 
 
 class Perro(Animal):
@@ -106,6 +107,8 @@ class Vector:
         return f"({self.x}, {self.y})"
 
     def __eq__(self, otro):        # define el operador ==
+        if not isinstance(otro, Vector):
+            return NotImplemented  # deja que Python resuelva (v == 5 → False)
         return self.x == otro.x and self.y == otro.y
 
 
@@ -116,6 +119,32 @@ v3 = v1 + v2
 print(v3)           # (4, 6)
 print(v1 == v2)     # False
 print(v1 == Vector(1, 2))  # True
+print(v1 == 5)             # False (gracias a NotImplemented, no da error)
+
+
+# ─────────────────────────────────────────
+#  Clases abstractas — abc
+# ─────────────────────────────────────────
+# Con ABC y @abstractmethod, Python impide crear objetos de una
+# clase que no implementó todos los métodos obligatorios.
+
+from abc import ABC, abstractmethod
+
+class Figura(ABC):
+    @abstractmethod
+    def area(self):
+        ...
+
+class Rectangulo(Figura):
+    def __init__(self, base, altura):
+        self.base = base
+        self.altura = altura
+
+    def area(self):
+        return self.base * self.altura
+
+print(Rectangulo(3, 4).area())   # 12
+# Figura()   # ❌ TypeError: no se puede instanciar una clase abstracta
 
 
 # ─────────────────────────────────────────
@@ -127,3 +156,4 @@ print(v1 == Vector(1, 2))  # True
 #   __add__      → sobrecarga del operador +
 #   __eq__       → sobrecarga del operador ==
 #   __str__      → sobrecarga de print()
+#   ABC + @abstractmethod → obligar a implementar métodos

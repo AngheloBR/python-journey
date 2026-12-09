@@ -6,7 +6,7 @@
 #
 #  Lee cada enunciado, escribe tu solución debajo.
 #  Si no puedes, revisa el temario primero.
-#  Si aún no puedes, revisa soluciones/01_clases_y_objetos.py
+#  Si aún no puedes, revisa 03_soluciones/01_clases_y_objetos.py
 # ══════════════════════════════════════════════════════════════
 
 

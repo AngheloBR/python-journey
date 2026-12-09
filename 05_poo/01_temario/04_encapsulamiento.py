@@ -22,7 +22,7 @@
 #
 #   atributo         → público    (accesible desde cualquier lugar)
 #   _atributo        → protegido  (convención: no acceder desde fuera)
-#   __atributo       → privado    (name mangling — difícil de acceder)
+#   __atributo       → "privado"  (name mangling — se renombra, pero sigue accesible)
 
 
 # ─────────────────────────────────────────
@@ -84,6 +84,8 @@ class CuentaBancaria:
 cuenta = CuentaBancaria("Ana", 1000)
 print(cuenta.ver_saldo())    # 1000
 # print(cuenta.__saldo)      # ❌ AttributeError
+print(cuenta._CuentaBancaria__saldo)   # 1000 ← el nombre real; no lo hagas en tu código
+# El name mangling evita choques de nombres en herencia, no es seguridad.
 cuenta.depositar(500)
 cuenta.retirar(200)
 print(cuenta.ver_saldo())    # 1300
@@ -139,10 +141,11 @@ class Temperatura:
 
     @celsius.setter
     def celsius(self, valor):
-        if valor >= -273.15:
-            self.__celsius = valor
-        else:
-            print("Temperatura por debajo del cero absoluto.")
+        if valor < -273.15:
+            # Lanzar un error es mejor que imprimir: quien llama decide
+            # qué hacer y el objeto nunca queda en un estado inválido.
+            raise ValueError("Temperatura por debajo del cero absoluto.")
+        self.__celsius = valor
 
     @property
     def fahrenheit(self):
@@ -154,7 +157,11 @@ print(t.celsius)      # 25    → como atributo, no t.celsius()
 print(t.fahrenheit)   # 77.0
 t.celsius = 100
 print(t.fahrenheit)   # 212.0
-t.celsius = -300      # Temperatura por debajo del cero absoluto.
+try:
+    t.celsius = -300
+except ValueError as error:
+    print(error)      # Temperatura por debajo del cero absoluto.
+print(t.celsius)      # 100 → el valor anterior se conserva
 
 
 # ─────────────────────────────────────────

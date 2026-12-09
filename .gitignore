@@ -9,3 +9,11 @@ estudiantes_practica.json
 *.egg-info/
 proyectos/reportes-notas/build/
 notas_practica.sqlite3*
+# Archivos que generan los temarios y soluciones al ejecutarse
+06_archivos/01_temario/*.txt
+06_archivos/01_temario/*.csv
+06_archivos/01_temario/*.json
+06_archivos/01_temario/datos_practica/
+06_archivos/03_soluciones/*.txt
+06_archivos/03_soluciones/*.csv
+06_archivos/03_soluciones/*.json
