@@ -61,7 +61,7 @@ numeros = [1, 2, 3, 4, 5]
 dobles = list(map(lambda x: x * 2, numeros))
 print(dobles)   # [2, 4, 6, 8, 10]
 
-# Equivalente con for:
+# Equivalente con una list comprehension (la verás en el módulo 09):
 dobles = [n * 2 for n in numeros]
 print(dobles)   # [2, 4, 6, 8, 10]
 
@@ -74,7 +74,7 @@ numeros = [1, 2, 3, 4, 5, 6, 7, 8]
 pares = list(filter(lambda x: x % 2 == 0, numeros))
 print(pares)    # [2, 4, 6, 8]
 
-# Equivalente con for:
+# Equivalente con una list comprehension (la verás en el módulo 09):
 pares = [n for n in numeros if n % 2 == 0]
 print(pares)    # [2, 4, 6, 8]
 

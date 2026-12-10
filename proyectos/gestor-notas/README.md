@@ -97,7 +97,7 @@ Prueba temporalmente con `print(pedir_curso())` al final del archivo. Pulsa **En
 
 ### Pide una nota
 
-**Ejercicio.** Escribe `pedir_nota()`. `input()` entrega texto. Intenta convertirlo con `int()`. Si escriben `hola` o `12.5`, Python produce un `ValueError`. Captura ese error, muestra un mensaje y vuelve a preguntar. Si se pudo convertir, acepta el número solo cuando esté entre 0 y 20.
+**Ejercicio.** Escribe `pedir_nota()`. `input()` entrega texto. Intenta convertirlo con `int()`. Si escriben `hola` o `12.5`, Python produce un `ValueError`. Captura ese error, muestra un mensaje y vuelve a preguntar. Si es la primera vez que usas `try`/`except`, repasa antes la receta de validación. [Validar entradas](../../02_control_de_flujo/01_temario/05_validar_entradas.py) Si se pudo convertir, acepta el número solo cuando esté entre 0 y 20.
 
 <details>
 <summary>Ver solución para pedir la nota</summary>
@@ -215,6 +215,18 @@ main()
 ```
 
 </details>
+
+**Opcional · cierre limpio.** Si pulsas **Ctrl+C** (o **Ctrl+D** en macOS y Linux) mientras el programa espera una respuesta, Python muestra un error largo (`KeyboardInterrupt` o `EOFError`). El código de referencia cambia la última línea por este bloque para despedirse sin error:
+
+```python
+if __name__ == "__main__":
+    try:
+        main()
+    except (EOFError, KeyboardInterrupt):
+        print("\nHasta luego.")
+```
+
+`if __name__ == "__main__":` hace que `main()` solo arranque cuando ejecutas este archivo, no cuando otro archivo lo importa. Lo verás en detalle en el módulo 08.
 
 ## 7. Prueba tu programa completo
 

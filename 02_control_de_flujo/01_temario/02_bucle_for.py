@@ -102,7 +102,7 @@ print(f"Suma total: {total}")   # Suma total: 100
 
 
 # ─────────────────────────────────────────
-#  for / else
+#  for / else  ⭐ OPCIONAL — usa break, que verás en el tema 04
 # ─────────────────────────────────────────
 # El else de un for se ejecuta si el bucle terminó SIN break.
 # Es útil para búsquedas: "si no lo encontré, haz esto".

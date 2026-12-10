@@ -10,8 +10,8 @@ Esta ruta define el contenido de la primera entrega. Los enlaces llevan al mater
 
 | Módulo | Qué se practica | Cómo comprobarlo |
 | --- | --- | --- |
-| 1. Fundamentos | Variables, `str`, `int`, `float`, `bool`, operadores, `print()`, `input()` y conversiones. | Pide dos precios, calcula el total y muéstralo con dos decimales. Predice la salida antes de ejecutarlo. [Lecciones](../../01_fundamentos/01_temario/) |
-| 2. Control de flujo | Comparaciones, `if`, `for`, `while`, `break` y validación de entrada. Introduce `ValueError` al convertir números. | Pide una nota hasta que el usuario ingrese un número entero entre 0 y 20. Comprueba que rechaza texto y valores fuera del rango. [Lecciones](../../02_control_de_flujo/01_temario/) |
+| 1. Fundamentos | Variables, `str`, `int`, `float`, `bool`, operadores, `print()`, `input()`, conversiones, índices y métodos de texto (`strip`, `lower`). | Pide dos precios, calcula el total y muéstralo con dos decimales. Predice la salida antes de ejecutarlo. [Lecciones](../../01_fundamentos/01_temario/) · [Texto](../../01_fundamentos/01_temario/05_metodos_de_texto.py) |
+| 2. Control de flujo | Comparaciones, `if`, `for`, `while`, `break` y validación de entrada. Introduce `ValueError` al convertir números. | Pide una nota hasta que el usuario ingrese un número entero entre 0 y 20. Comprueba que rechaza texto y valores fuera del rango. [Lecciones](../../02_control_de_flujo/01_temario/) · [Validar entradas](../../02_control_de_flujo/01_temario/05_validar_entradas.py) |
 | 3. Funciones | Parámetros, valores de retorno, alcance local y diferencia entre `return` y `print()`. | Crea una función que calcule un promedio y comprueba su resultado desde otra función. [Lecciones](../../03_funciones/01_temario/) |
 | 4. Colecciones | Listas, diccionarios, tuplas y conjuntos. Elegir una estructura según la operación que necesitas. | Guarda notas por curso y usa un bucle para mostrar cuántas notas tiene cada uno. Explica por qué un diccionario ayuda a buscarlas. [Lecciones](../../04_estructuras_de_datos/01_temario/) |
 

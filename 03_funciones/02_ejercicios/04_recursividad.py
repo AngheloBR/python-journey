@@ -47,6 +47,8 @@
 # Crea una función recursiva "invertir_string(s)"
 # que invierta un string sin usar [::-1].
 # Ejemplo: invertir_string("Python") → "nohtyP"
+# Pista: s[0] es la primera letra y s[1:] el resto del texto.
+#        (Repasa 01_fundamentos/01_temario/05_metodos_de_texto.py)
 
 # TU CÓDIGO AQUÍ ↓
 
@@ -58,5 +60,6 @@
 # que devuelva True si un string es palíndromo, False si no.
 # Un palíndromo se lee igual al derecho y al revés.
 # Ejemplo: "radar" → True, "python" → False
+# Pista: compara s[0] con s[-1] y repite con s[1:-1] (el texto sin sus extremos).
 
 # TU CÓDIGO AQUÍ ↓

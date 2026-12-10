@@ -2,6 +2,8 @@
 
 Tienes dos notas, 12 y 16. Para sacar su promedio, las sumas y divides el resultado entre 2. Vamos a enseñarle a Python a hacer ese cálculo aunque la cantidad de notas cambie. Si todavía estás aprendiendo a ejecutar un archivo, empieza por la primera práctica. [Primera práctica guiada](../../01_fundamentos/02_ejercicios/00_primera_practica.md)
 
+> Esta práctica adelanta listas, `for`, `if` y funciones. Cada paso los explica en una línea y puedes copiar los bloques. Si algo no te queda claro, sigue adelante: lo verás a fondo en los módulos 02 a 04, y luego puedes volver a hacerla sin mirar.
+
 Crea un archivo llamado `promedio.py`. En cada paso reemplaza el contenido del archivo por el bloque completo, guarda y ejecuta. Abre la terminal en la carpeta donde lo guardaste.
 
 | Sistema | Comando para ejecutar |

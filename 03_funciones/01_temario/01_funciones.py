@@ -77,6 +77,13 @@ saludar("Luis", "Buenos días")  # ¡Buenos días, Luis!
 
 
 # ─────────────────────────────────────────
+#  ⭐ OPCIONAL (adelanto) — desde aquí hasta las lambdas
+#  Puedes saltarte esta parte en tu primera lectura y volver
+#  cuando termines el módulo 04 (listas, tuplas y diccionarios).
+# ─────────────────────────────────────────
+
+
+# ─────────────────────────────────────────
 #  *args — múltiples argumentos
 # ─────────────────────────────────────────
 # Cuando no sabes cuántos argumentos recibirás.
