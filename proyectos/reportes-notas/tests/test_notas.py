@@ -108,6 +108,23 @@ class PruebasDeConsola(unittest.TestCase):
         self.assertEqual(resumen.returncode, 0, resumen.stderr)
         self.assertEqual(resumen.stdout.strip(), "Todavía no hay notas.")
 
+    def test_carpeta_de_base_inexistente_es_un_error(self):
+        self.base = self.carpeta / "no_existe" / "notas.sqlite3"
+        for argumentos in (("resumen",), ("importar", self.csv)):
+            with self.subTest(argumentos=argumentos):
+                self.escribir_csv("n1,Ana,Matemática,12\n")
+                resultado = self.ejecutar(*argumentos)
+                self.assertEqual(resultado.returncode, 1)
+                self.assertEqual(resultado.stdout, "")
+                self.assertIn("no existe la carpeta", resultado.stderr)
+        self.assertFalse(self.base.parent.exists())
+
+    def test_csv_que_no_esta_en_utf8_da_un_mensaje_claro(self):
+        self.escribir_csv("n1,José,Matemática,12\n", encoding="latin-1")
+        resultado = self.ejecutar("importar", self.csv)
+        self.assertEqual(resultado.returncode, 1)
+        self.assertIn("no está en UTF-8", resultado.stderr)
+
     def test_importacion_de_un_encabezado_sin_notas(self):
         self.escribir_csv("")
         importacion = self.ejecutar("importar", self.csv)

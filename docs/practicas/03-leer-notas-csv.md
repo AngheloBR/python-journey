@@ -24,12 +24,12 @@ Crea también `resumen_csv.py`. En cada paso reemplaza el contenido de ese scrip
 ```python
 import csv
 
-with open("notas_practica.csv", encoding="utf-8", newline="") as archivo:
+with open("notas_practica.csv", encoding="utf-8-sig", newline="") as archivo:
     for fila in csv.DictReader(archivo):
         print(fila["nota"])
 ```
 
-Aparecen `12` y `16` en líneas separadas. El bloque `with` cierra el archivo al terminar y `newline=""` deja que el módulo `csv` interprete los saltos de línea.
+Aparecen `12` y `16` en líneas separadas. El bloque `with` cierra el archivo al terminar y `newline=""` deja que el módulo `csv` interprete los saltos de línea. `utf-8-sig` lee igual un CSV UTF-8 normal y uno guardado desde Excel, que añade una marca invisible al inicio; con `utf-8` esa marca se pegaría al nombre de la primera columna.
 
 ## 2. Entrega una nota a la vez
 
@@ -40,7 +40,7 @@ import csv
 
 
 def leer_notas(ruta):
-    with open(ruta, encoding="utf-8", newline="") as archivo:
+    with open(ruta, encoding="utf-8-sig", newline="") as archivo:
         for fila in csv.DictReader(archivo):
             yield int(fila["nota"])
 
@@ -60,7 +60,7 @@ import csv
 
 
 def leer_notas(ruta):
-    with open(ruta, encoding="utf-8", newline="") as archivo:
+    with open(ruta, encoding="utf-8-sig", newline="") as archivo:
         for fila in csv.DictReader(archivo):
             yield int(fila["nota"])
 

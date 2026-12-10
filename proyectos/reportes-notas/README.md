@@ -60,7 +60,7 @@ import csv
 
 def leer_filas(archivo):
     lector = csv.reader(archivo)
-    encabezado = next(lector)
+    encabezado = next(lector, [])   # [] si el archivo está vacío, en vez de un error
     for valores in lector:
         yield dict(zip(encabezado, valores))
 ```
@@ -83,7 +83,7 @@ Reemplaza el lector inicial por `leer_notas(archivo)`. Crea una `dataclass` llam
 
 **Ejercicio.** Verifica que el encabezado tenga las cuatro columnas, una vez cada una. Usa los nombres de columna para que el orden pueda variar. Comprueba que cada fila tenga los cuatro valores, quita los espacios de los extremos y convierte `nota` a entero. Si falta un dato o la nota queda fuera de 0 a 20, lanza `ValueError` con el número de línea de `lector.line_num`. Al final, entrega `(linea, Nota(...))` con `yield`.
 
-Adapta tu prueba para llamar a `leer_notas()`. Con el CSV anterior, la primera tupla debe contener la línea `2` y una nota entera de `12`. Agrega una fila con `21` y recorre todas las filas con `for` para ver el error cuando el programa llegue a ella. El generador valida cada fila al pedirla. [Solución del lector](src/journey_notas/lectura_csv.py)
+Adapta tu prueba para llamar a `leer_notas()`. Ahora cada elemento es una tupla `(linea, nota)`, así que cambia el `print()` por `linea, nota = next(leer_notas(archivo))` y `print(linea, nota.nota, type(nota.nota).__name__)`. Con el CSV anterior, la primera tupla debe contener la línea `2` y una nota entera de `12`. Agrega una fila con `21` y recorre todas las filas con `for` para ver el error cuando el programa llegue a ella. El generador valida cada fila al pedirla. [Solución del lector](src/journey_notas/lectura_csv.py)
 
 ## 3. Guarda un lote completo en SQLite
 
@@ -179,6 +179,8 @@ where = ["src"]
 
 **Ejercicio.** Crea el entorno virtual, instala tu proyecto con los primeros dos comandos de la tabla de inicio y ejecuta la ayuda. Copia la ruta absoluta de `notas` dentro de `.venv`, cambia a otra carpeta y usa esa ruta para volver a ejecutar `--help`. Comprueba también `resumen` desde allí. Ahora el comando funciona fuera de la carpeta de código.
 
+> **Mientras desarrollas.** `pip install .` copia tu código al entorno: si después editas `src/`, el comando `notas` sigue usando la copia vieja hasta que vuelvas a instalar. Para no repetirlo en cada cambio, instala en modo editable con `python -m pip install -e .` (en Windows, `.\.venv\Scripts\python.exe -m pip install -e .`). Así `notas` usa directamente los archivos de `src/`.
+
 ## 7. Verifica tus resultados
 
 Crea `tests/test_notas.py` y escribe una primera prueba del lector. `io.StringIO` se comporta como un archivo de texto en memoria. `assertEqual()` compara lo que devolvió el lector con lo que esperabas.
@@ -204,8 +206,10 @@ class PruebasDeLectura(unittest.TestCase):
 | Intentas cambiar el valor de `n1` | El error identifica el registro y no cambia el reporte anterior. |
 | Importas una fila válida seguida de una nota de `21` | El error indica la línea de la nota inválida y el lote completo se revierte. |
 | Pides el reporte de una base nueva | Aparece `Todavía no hay notas.` |
+| Usas `--base` con una carpeta que no existe | El comando termina con código 1 e indica qué carpeta falta. |
+| Importas un CSV guardado en otra codificación | El comando pide guardarlo como «CSV UTF-8». |
 
-Para ejecutar la suite de referencia, instala primero el proyecto y corre el comando desde la carpeta de este proyecto. Con las pruebas de referencia deben pasar nueve casos. [Pruebas unitarias y de integración](tests/test_notas.py)
+Para ejecutar la suite de referencia, instala primero el proyecto y corre el comando desde la carpeta de este proyecto. Con las pruebas de referencia deben pasar todos los casos y el resumen final debe decir `OK`. [Pruebas unitarias y de integración](tests/test_notas.py)
 
 | Sistema | Comando |
 | --- | --- |

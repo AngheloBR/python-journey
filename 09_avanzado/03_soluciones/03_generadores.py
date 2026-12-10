@@ -20,6 +20,7 @@ def pares(n):
 
 for p in pares(20):
     print(p, end=" ")
+print()
 # 0 2 4 6 8 10 12 14 16 18 20
 
 
@@ -35,6 +36,7 @@ def fibonacci():
 gen = fibonacci()
 for _ in range(10):
     print(next(gen), end=" ")
+print()
 # 0 1 1 2 3 5 8 13 21 34
 
 
@@ -42,12 +44,20 @@ for _ in range(10):
 #  Ejercicio 3
 # ─────────────────────────────────────────
 def tomar(gen, n):
-    for _ in range(n):
-        yield next(gen)
+    # Un for se detiene solo si el generador se acaba antes de n.
+    # (Con next(gen) dentro de un generador, eso daría RuntimeError.)
+    if n <= 0:
+        return
+    for i, valor in enumerate(gen, start=1):
+        yield valor
+        if i == n:
+            break
 
 gen_fib = fibonacci()
 primeros_8 = list(tomar(gen_fib, 8))
 print(primeros_8)   # [0, 1, 1, 2, 3, 5, 8, 13]
+print(list(tomar(iter([1, 2]), 5)))   # [1, 2] → no falla si hay menos de n
+# En la biblioteca estándar existe itertools.islice(gen, n), que hace lo mismo.
 
 
 # ─────────────────────────────────────────
@@ -81,4 +91,5 @@ pipeline = al_cubo(multiplos_3(numeros(20)))
 
 for valor in pipeline:
     print(valor, end=" ")
+print()
 # 27 216 729 1728 3375 5832  (3³ 6³ 9³ 12³ 15³ 18³)
