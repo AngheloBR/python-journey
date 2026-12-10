@@ -40,9 +40,9 @@
 #   productos = ["laptop", "mouse", "teclado"]
 #   precios   = [2500, 45, 120]
 # Usa zip() para imprimir cada producto con su precio así:
-#   laptop   → S/. 2500
-#   mouse    → S/. 45
-#   teclado  → S/. 120
+#   laptop   → S/ 2500
+#   mouse    → S/ 45
+#   teclado  → S/ 120
 
 # TU CÓDIGO AQUÍ ↓
 

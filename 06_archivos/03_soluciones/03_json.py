@@ -3,6 +3,11 @@
 #  Módulo 06: Archivos
 #  Soluciones 03: JSON
 # ══════════════════════════════════════════════════════════════
+#  ▶ Ejecútalo desde su carpeta: este archivo crea archivos de
+#    práctica en la carpeta actual de la terminal.
+#    cd 06_archivos/03_soluciones
+#    python3 03_json.py      (Windows: py -3 03_json.py)
+# ══════════════════════════════════════════════════════════════
 #
 #  ⚠️  Intenta resolver los ejercicios por tu cuenta primero.
 #  Solo revisa esto si ya lo intentaste y no pudiste.
@@ -79,7 +84,7 @@ datos = '[{"producto": "Laptop", "precio": 2500}, {"producto": "Mouse", "precio"
 productos = json.loads(datos)
 
 total = sum(p["precio"] for p in productos)
-print(f"Total: S/. {total}")   # S/. 2545
+print(f"Total: S/ {total}")   # S/ 2545
 
 
 # ─────────────────────────────────────────

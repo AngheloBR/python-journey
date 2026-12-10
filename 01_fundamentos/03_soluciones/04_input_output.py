@@ -32,7 +32,8 @@ print(1, 2, 3, 4, 5, sep="-")   # 1-2-3-4-5
 # ─────────────────────────────────────────
 nombre = input("¿Cómo te llamas? ")
 anio = int(input("¿En qué año naciste? "))
-edad = 2025 - anio
+anio_actual = int(input("¿En qué año estamos? "))
+edad = anio_actual - anio
 
 print(f"Hola {nombre}, tienes aproximadamente {edad} años.")
 

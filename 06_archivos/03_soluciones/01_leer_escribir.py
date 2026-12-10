@@ -3,6 +3,11 @@
 #  Módulo 06: Archivos
 #  Soluciones 01: Leer y escribir archivos
 # ══════════════════════════════════════════════════════════════
+#  ▶ Ejecútalo desde su carpeta: este archivo crea archivos de
+#    práctica en la carpeta actual de la terminal.
+#    cd 06_archivos/03_soluciones
+#    python3 01_leer_escribir.py      (Windows: py -3 01_leer_escribir.py)
+# ══════════════════════════════════════════════════════════════
 #
 #  ⚠️  Intenta resolver los ejercicios por tu cuenta primero.
 #  Solo revisa esto si ya lo intentaste y no pudiste.

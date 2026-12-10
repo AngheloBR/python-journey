@@ -19,6 +19,7 @@
 # ZeroDivisionError  → dividir entre 0
 # TypeError          → operación con tipo incorrecto
 # ValueError         → valor incorrecto para el tipo
+#   json.JSONDecodeError → texto que no es JSON válido (subclase de ValueError)
 # NameError          → variable no definida
 # IndexError         → índice fuera de rango
 # KeyError           → clave no existe en diccionario
@@ -132,7 +133,7 @@ except ValueError as e:
 # ─────────────────────────────────────────
 class SaldoInsuficiente(Exception):
     def __init__(self, saldo, monto):
-        super().__init__(f"Saldo insuficiente. Tienes S/. {saldo}, intentas retirar S/. {monto}.")
+        super().__init__(f"Saldo insuficiente. Tienes S/ {saldo}, intentas retirar S/ {monto}.")
 
 def retirar(saldo, monto):
     if monto > saldo:

@@ -48,12 +48,14 @@
 #  Ejercicio 4
 # ─────────────────────────────────────────
 # Tienes este CSV con ventas diarias (créalo primero):
-#   dia, ventas
-#   Lunes, 1500
-#   Martes, 2300
-#   Miércoles, 980
-#   Jueves, 3100
-#   Viernes, 2750
+#   dia,ventas
+#   Lunes,1500
+#   Martes,2300
+#   Miércoles,980
+#   Jueves,3100
+#   Viernes,2750
+# ⚠️ Sin espacios después de las comas: con espacios, la columna
+#    se llamaría " ventas" (si los tienes, usa csv.DictReader(f, skipinitialspace=True)).
 # Lee el archivo e imprime:
 #   - el día con más ventas
 #   - el día con menos ventas

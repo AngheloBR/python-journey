@@ -51,7 +51,7 @@ class Empleado:
         return self.salario_base
 
     def __str__(self):
-        return f"{self.nombre} — Pago: S/. {self.calcular_pago()}"
+        return f"{self.nombre} — Pago: S/ {self.calcular_pago()}"
 
 
 class Gerente(Empleado):
@@ -66,8 +66,8 @@ class Gerente(Empleado):
 emp = Empleado("Luis", 2000)
 ger = Gerente("Ana", 3000, 1500)
 
-print(emp)   # Luis — Pago: S/. 2000
-print(ger)   # Ana  — Pago: S/. 4500
+print(emp)   # Luis — Pago: S/ 2000
+print(ger)   # Ana  — Pago: S/ 4500
 
 
 # ─────────────────────────────────────────

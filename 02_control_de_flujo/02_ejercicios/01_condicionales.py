@@ -24,12 +24,12 @@
 # ─────────────────────────────────────────
 #  Ejercicio 2
 # ─────────────────────────────────────────
-# Pide al usuario su nota (0-100).
+# Pide al usuario su nota (0-20).
 # Imprime su calificación según estos rangos:
-#   90-100 → Excelente
-#   70-89  → Aprobado
-#   50-69  → Regular
-#   0-49   → Reprobado
+#   18-20 → Excelente
+#   13-17 → Aprobado
+#   10-12 → Regular
+#   0-9   → Reprobado
 
 # TU CÓDIGO AQUÍ ↓
 
@@ -72,7 +72,7 @@
 # ─────────────────────────────────────────
 # Pide al usuario tres notas.
 # Calcula el promedio.
-# Si el promedio es mayor o igual a 70, imprime "Aprobó el curso."
+# Si el promedio es mayor o igual a 13, imprime "Aprobó el curso."
 # Si no, imprime "Reprobó el curso." y cuántos puntos le faltaron.
 
 # TU CÓDIGO AQUÍ ↓

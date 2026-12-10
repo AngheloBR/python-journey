@@ -25,13 +25,13 @@ else:
 # ─────────────────────────────────────────
 #  Ejercicio 2
 # ─────────────────────────────────────────
-nota = int(input("Ingresa tu nota (0-100): "))
+nota = int(input("Ingresa tu nota (0-20): "))
 
-if nota >= 90:
+if nota >= 18:
     print("Excelente")
-elif nota >= 70:
+elif nota >= 13:
     print("Aprobado")
-elif nota >= 50:
+elif nota >= 10:
     print("Regular")
 else:
     print("Reprobado")
@@ -79,8 +79,8 @@ nota3 = float(input("Ingresa la tercera nota: "))
 
 promedio = (nota1 + nota2 + nota3) / 3
 
-if promedio >= 70:
+if promedio >= 13:
     print(f"Aprobó el curso. Promedio: {promedio:.2f}")
 else:
-    faltaron = 70 - promedio
+    faltaron = 13 - promedio
     print(f"Reprobó el curso. Promedio: {promedio:.2f}. Le faltaron {faltaron:.2f} puntos.")

@@ -3,6 +3,11 @@
 #  Módulo 06: Archivos
 #  Tema 01: Leer y escribir archivos
 # ══════════════════════════════════════════════════════════════
+#  ▶ Ejecútalo desde su carpeta: este archivo crea archivos de
+#    práctica en la carpeta actual de la terminal.
+#    cd 06_archivos/01_temario
+#    python3 01_leer_escribir.py      (Windows: py -3 01_leer_escribir.py)
+# ══════════════════════════════════════════════════════════════
 
 
 # ─────────────────────────────────────────
@@ -136,6 +141,19 @@ print(destino)                           # datos_practica/copia.txt (en Windows:
 
 
 # ─────────────────────────────────────────
+#  Rutas relativas al propio script — __file__
+# ─────────────────────────────────────────
+# "datos.csv" se busca en la carpeta ACTUAL de la terminal, que puede
+# no ser la del script. __file__ es la ruta del archivo .py que se ejecuta;
+# con .parent obtienes su carpeta, y desde ahí la ruta ya no depende
+# de dónde abriste la terminal.
+
+carpeta_del_script = Path(__file__).resolve().parent
+csv_del_curso = carpeta_del_script.parent / "datos" / "estudiantes.csv"
+print(csv_del_curso.exists())            # True, ejecutes desde donde ejecutes
+
+
+# ─────────────────────────────────────────
 #  Resumen rápido
 # ─────────────────────────────────────────
 #   open(ruta, "r")          → leer
@@ -151,3 +169,4 @@ print(destino)                           # datos_practica/copia.txt (en Windows:
 #   Path("ruta")             → rutas con pathlib
 #   ruta.read_text()         → leer un archivo pequeño
 #   ruta.write_text(texto)   → escribir un archivo pequeño
+#   Path(__file__).parent    → carpeta del script

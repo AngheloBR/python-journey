@@ -58,7 +58,8 @@
 #  Ejercicio 5
 # ─────────────────────────────────────────
 # Tienes esta lista: precios = [15.5, 8.0, 22.3, 5.9, 11.0]
-# Calcula e imprime la suma total de todos los precios.
+# Calcula e imprime la suma total de todos los precios con 2 decimales.
+# (Sin formato verías 62.699999999999996: los float son aproximados.)
 
 # TU CÓDIGO AQUÍ ↓
 

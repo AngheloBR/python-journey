@@ -82,7 +82,8 @@
 # ─────────────────────────────────────────
 # Tienes: temperatura = 38
 # Usando comparaciones y operadores lógicos en una sola línea,
-# imprime si la temperatura está entre 36 y 37.5 (fiebre normal).
+# imprime si la temperatura es normal (entre 36 y 37.5, ambos incluidos).
+# Con 38 (fiebre) debe salir False.
 # El resultado debe ser True o False.
 
 # TU CÓDIGO AQUÍ ↓

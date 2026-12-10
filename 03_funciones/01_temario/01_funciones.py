@@ -69,11 +69,11 @@ print(sin_return())   # None
 # Puedes definir un valor por defecto para un parámetro.
 # Si no se pasa ese argumento, usa el valor por defecto.
 
-def saludar(nombre, mensaje="¡Hola"):
-    print(f"{mensaje}, {nombre}!")
+def saludar(nombre, saludo="Hola"):
+    print(f"¡{saludo}, {nombre}!")
 
 saludar("Ana")                  # ¡Hola, Ana!
-saludar("Luis", "Buenos días")  # Buenos días, Luis!
+saludar("Luis", "Buenos días")  # ¡Buenos días, Luis!
 
 
 # ─────────────────────────────────────────

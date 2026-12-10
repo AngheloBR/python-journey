@@ -89,6 +89,6 @@ total = 0
 for producto, datos in inventario.items():
     subtotal = datos["precio"] * datos["stock"]
     total += subtotal
-    print(f"{producto:<10} → S/. {datos['precio']} x {datos['stock']} = S/. {subtotal}")
+    print(f"{producto:<10} → S/ {datos['precio']} x {datos['stock']} = S/ {subtotal}")
 
-print(f"\nValor total del inventario: S/. {total}")
+print(f"\nValor total del inventario: S/ {total}")

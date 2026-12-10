@@ -3,6 +3,11 @@
 #  Módulo 06: Archivos
 #  Soluciones 02: CSV
 # ══════════════════════════════════════════════════════════════
+#  ▶ Ejecútalo desde su carpeta: este archivo crea archivos de
+#    práctica en la carpeta actual de la terminal.
+#    cd 06_archivos/03_soluciones
+#    python3 02_csv.py      (Windows: py -3 02_csv.py)
+# ══════════════════════════════════════════════════════════════
 #
 #  ⚠️  Intenta resolver los ejercicios por tu cuenta primero.
 #  Solo revisa esto si ya lo intentaste y no pudiste.
@@ -75,7 +80,7 @@ with open("inventario.csv", "r", encoding="utf-8") as f:
         subtotal = float(p["precio"]) * int(p["cantidad"])
         total += subtotal
 
-print(f"Valor total del inventario: S/. {total:.2f}")
+print(f"Valor total del inventario: S/ {total:.2f}")
 
 
 # ─────────────────────────────────────────
@@ -103,6 +108,6 @@ total = sum(v for _, v in ventas)
 mejor_dia = max(ventas, key=lambda x: x[1])
 peor_dia = min(ventas, key=lambda x: x[1])
 
-print(f"Más ventas   : {mejor_dia[0]} — S/. {mejor_dia[1]}")
-print(f"Menos ventas : {peor_dia[0]} — S/. {peor_dia[1]}")
-print(f"Total semana : S/. {total}")
+print(f"Más ventas   : {mejor_dia[0]} — S/ {mejor_dia[1]}")
+print(f"Menos ventas : {peor_dia[0]} — S/ {peor_dia[1]}")
+print(f"Total semana : S/ {total}")

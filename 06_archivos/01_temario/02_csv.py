@@ -3,6 +3,11 @@
 #  Módulo 06: Archivos
 #  Tema 02: CSV
 # ══════════════════════════════════════════════════════════════
+#  ▶ Ejecútalo desde su carpeta: este archivo crea archivos de
+#    práctica en la carpeta actual de la terminal.
+#    cd 06_archivos/01_temario
+#    python3 02_csv.py      (Windows: py -3 02_csv.py)
+# ══════════════════════════════════════════════════════════════
 
 
 # ─────────────────────────────────────────
@@ -82,11 +87,11 @@ with open("productos.csv", "w", newline="", encoding="utf-8") as f:
 with open("productos.csv", "r", encoding="utf-8") as f:
     reader = csv.DictReader(f)
     for fila in reader:
-        print(f"{fila['nombre']} — S/. {fila['precio']}")
+        print(f"{fila['nombre']} — S/ {fila['precio']}")
 
-# Laptop  — S/. 2500
-# Mouse   — S/. 45
-# Teclado — S/. 120
+# Laptop  — S/ 2500
+# Mouse   — S/ 45
+# Teclado — S/ 120
 
 
 # ─────────────────────────────────────────

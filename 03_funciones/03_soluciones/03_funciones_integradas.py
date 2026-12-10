@@ -36,7 +36,7 @@ productos = ["laptop", "mouse", "teclado"]
 precios   = [2500, 45, 120]
 
 for producto, precio in zip(productos, precios):
-    print(f"{producto:<10} → S/. {precio}")
+    print(f"{producto:<10} → S/ {precio}")
 
 
 # ─────────────────────────────────────────

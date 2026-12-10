@@ -38,8 +38,9 @@
 # ─────────────────────────────────────────
 #  Ejercicio 3
 # ─────────────────────────────────────────
-# Pide al usuario su nombre y su año de nacimiento.
-# Calcula su edad aproximada (2025 - año de nacimiento).
+# Pide al usuario su nombre, su año de nacimiento y el año actual.
+# Calcula su edad aproximada (año actual - año de nacimiento).
+# (Pedir el año actual evita que el programa quede desfasado.)
 # Imprime: "Hola {nombre}, tienes aproximadamente {edad} años."
 
 # TU CÓDIGO AQUÍ ↓

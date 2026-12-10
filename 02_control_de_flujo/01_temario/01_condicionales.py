@@ -44,13 +44,13 @@ else:
 # elif permite evaluar más condiciones.
 # Solo se ejecuta el primer bloque cuya condición sea True.
 
-nota = 75
+nota = 15   # en este curso las notas van de 0 a 20
 
-if nota >= 90:
+if nota >= 18:
     print("Excelente")
-elif nota >= 70:
+elif nota >= 13:
     print("Aprobado")
-elif nota >= 50:
+elif nota >= 10:
     print("Regular")
 else:
     print("Reprobado")

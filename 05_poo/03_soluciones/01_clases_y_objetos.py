@@ -70,20 +70,20 @@ class CuentaBancaria:
 
     def depositar(self, monto):
         self.saldo += monto
-        print(f"Depósito de S/. {monto}. Nuevo saldo: S/. {self.saldo}")
+        print(f"Depósito de S/ {monto}. Nuevo saldo: S/ {self.saldo}")
 
     def retirar(self, monto):
         if monto <= self.saldo:
             self.saldo -= monto
-            print(f"Retiro de S/. {monto}. Nuevo saldo: S/. {self.saldo}")
+            print(f"Retiro de S/ {monto}. Nuevo saldo: S/ {self.saldo}")
         else:
             print("Saldo insuficiente.")
 
     def ver_saldo(self):
-        print(f"Saldo actual: S/. {self.saldo}")
+        print(f"Saldo actual: S/ {self.saldo}")
 
     def __str__(self):
-        return f"Cuenta de {self.titular} — S/. {self.saldo}"
+        return f"Cuenta de {self.titular} — S/ {self.saldo}"
 
 cuenta = CuentaBancaria("Ana")
 cuenta.depositar(500)

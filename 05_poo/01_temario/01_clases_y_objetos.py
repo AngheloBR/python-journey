@@ -207,14 +207,14 @@ class Producto:
             print("Stock insuficiente.")
 
     def __str__(self):
-        return f"{self.nombre} — S/. {self.precio} | Stock: {self.stock}"
+        return f"{self.nombre} — S/ {self.precio} | Stock: {self.stock}"
 
 
 laptop = Producto("Laptop", 2500, 5)
-print(laptop)                  # Laptop — S/. 2500 | Stock: 5
+print(laptop)                  # Laptop — S/ 2500 | Stock: 5
 print(laptop.esta_disponible()) # True
 laptop.vender(2)               # Vendidos 2 unidades de Laptop.
-print(laptop)                  # Laptop — S/. 2500 | Stock: 3
+print(laptop)                  # Laptop — S/ 2500 | Stock: 3
 
 
 # ─────────────────────────────────────────

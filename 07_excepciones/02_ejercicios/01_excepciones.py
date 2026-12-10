@@ -70,7 +70,9 @@
 # ─────────────────────────────────────────
 # Crea una función "leer_json_seguro(ruta)"
 # que intente leer un archivo JSON.
-# Maneja: FileNotFoundError y json.JSONDecodeError.
+# Maneja: FileNotFoundError y json.JSONDecodeError
+# (el error que lanza json cuando el texto no es JSON válido;
+#  es una subclase de ValueError).
 # Usa finally para imprimir "Operación terminada." siempre.
 
 # TU CÓDIGO AQUÍ ↓

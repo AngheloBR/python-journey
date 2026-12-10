@@ -110,5 +110,16 @@ def leer_json_seguro(ruta):
     finally:
         print("Operación terminada.")
 
-leer_json_seguro("usuarios.json")
-leer_json_seguro("no_existe.json")
+# Creamos los archivos de prueba para ver los tres casos sin depender
+# de haber ejecutado otro módulo antes.
+from pathlib import Path
+
+Path("usuarios_prueba.json").write_text('[{"nombre": "Ana"}]', encoding="utf-8")
+Path("danado_prueba.json").write_text("[", encoding="utf-8")
+
+print(leer_json_seguro("usuarios_prueba.json"))   # caso feliz → [{'nombre': 'Ana'}]
+leer_json_seguro("danado_prueba.json")            # JSON mal formado
+leer_json_seguro("no_existe.json")                # archivo ausente
+
+# json.JSONDecodeError es una subclase de ValueError:
+print(issubclass(json.JSONDecodeError, ValueError))   # True

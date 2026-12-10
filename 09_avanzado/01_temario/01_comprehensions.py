@@ -92,9 +92,9 @@ print(total)   # 338350
 # El if al FINAL filtra (quita elementos).
 # El if/else al INICIO transforma (todos los elementos quedan).
 
-notas = [12, 8, 16, 10]
-print([n for n in notas if n >= 11])                       # [12, 16]
-print(["aprobado" if n >= 11 else "desaprobado" for n in notas])
+notas = [14, 8, 16, 10]
+print([n for n in notas if n >= 13])                       # [14, 16]
+print(["aprobado" if n >= 13 else "desaprobado" for n in notas])
 # ['aprobado', 'desaprobado', 'aprobado', 'desaprobado']
 
 

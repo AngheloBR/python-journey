@@ -3,6 +3,11 @@
 #  Módulo 06: Archivos
 #  Tema 03: JSON
 # ══════════════════════════════════════════════════════════════
+#  ▶ Ejecútalo desde su carpeta: este archivo crea archivos de
+#    práctica en la carpeta actual de la terminal.
+#    cd 06_archivos/01_temario
+#    python3 03_json.py      (Windows: py -3 03_json.py)
+# ══════════════════════════════════════════════════════════════
 
 
 # ─────────────────────────────────────────
