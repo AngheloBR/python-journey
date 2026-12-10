@@ -4,6 +4,8 @@ En el nivel básico guardaste notas mientras el programa estaba abierto. Ahora v
 
 Antes de empezar, conviene que puedas crear una función, recorrer una lista y ejecutar un archivo `.py`. Si quieres repasar cómo se lee y se escribe JSON, empieza por la práctica corta. [Proyecto básico](../gestor-notas/README.md) · [Práctica de JSON](../../docs/practicas/02-guardar-notas.md)
 
+En las soluciones verás anotaciones como `nombre: str` o `-> float | None`. Indican qué tipo espera y devuelve cada función; Python no las comprueba al ejecutar, así que puedes leerlas como documentación. Para las pruebas del paso 7 te ayudará la lección de `unittest`. [Anotaciones de tipos](../../09_avanzado/01_temario/05_anotaciones_de_tipos.py) · [Pruebas con unittest](../../08_modulos/01_temario/02_pruebas_con_unittest.py)
+
 ## 1. Crea tu propio proyecto
 
 Crea una carpeta vacía llamada `mi_gestor_estudiantes` y abre la terminal allí. Dentro vas a crear estos archivos conforme los necesites.

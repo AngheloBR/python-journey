@@ -105,6 +105,9 @@ print("Pasó 1 segundo.")
 #
 # En otro archivo:
 # import utilidades
+#
+# ⚠️ No llames a tu archivo como un módulo de Python (math.py,
+#    random.py, json.py...): Python importaría el tuyo en su lugar.
 # print(utilidades.saludar("Ana"))
 # print(utilidades.sumar(3, 5))
 
@@ -141,6 +144,8 @@ print("Pasó 1 segundo.")
 #   py -3 -m venv .venv              → crear entorno (Windows)
 #   source .venv/bin/activate        → activar (macOS/Linux)
 #   .venv\Scripts\Activate.ps1       → activar (Windows PowerShell)
+#     Si PowerShell dice que la ejecución de scripts está deshabilitada:
+#     Set-ExecutionPolicy -Scope CurrentUser RemoteSigned   (una sola vez)
 #   deactivate                       → desactivar
 #
 # El nombre .venv es la convención más usada; ya está en .gitignore

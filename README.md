@@ -75,14 +75,14 @@ python-journey/
 
 | # | Module | Topics |
 |---|--------|--------|
-| 01 | **Fundamentos** | Variables, data types, operators, input/output |
-| 02 | **Control de flujo** | if/elif/else, match/case, for, while, break, continue, pass |
+| 01 | **Fundamentos** | Variables, data types, operators, input/output, string methods |
+| 02 | **Control de flujo** | if/elif/else, match/case, for, while, break, continue, pass, input validation |
 | 03 | **Funciones** | Definition, parameters, return, args/kwargs, lambda, scope (LEGB), recursion |
 | 04 | **Estructuras de datos** | Lists, tuples, dictionaries, sets |
 | 05 | **POO** | Classes, objects, dataclasses, inheritance, polymorphism, ABCs, encapsulation |
 | 06 | **Archivos** | Read/write files, pathlib, CSV, JSON |
 | 07 | **Excepciones** | try/except/finally, custom exceptions |
-| 08 | **Módulos** | import, pip, virtual environments |
+| 08 | **Módulos** | import, pip, virtual environments, unittest, debugging |
 | 09 | **Avanzado** | Comprehensions, decorators, generators, context managers, type hints |
 
 Finish each level with its own project. The guides are in Spanish. [Basic grade manager](proyectos/gestor-notas/README.md) · [Intermediate JSON student manager](proyectos/gestor-estudiantes/README.md) · [Advanced CSV and SQLite reports](proyectos/reportes-notas/README.md)
@@ -149,14 +149,14 @@ python-journey/
 
 | # | Módulo | Temas |
 |---|--------|-------|
-| 01 | **Fundamentos** | Variables, tipos de datos, operadores, input/output |
-| 02 | **Control de flujo** | if/elif/else, match/case, for, while, break, continue, pass |
+| 01 | **Fundamentos** | Variables, tipos de datos, operadores, input/output, métodos de texto |
+| 02 | **Control de flujo** | if/elif/else, match/case, for, while, break, continue, pass, validar entradas |
 | 03 | **Funciones** | Definición, parámetros, retorno, args/kwargs, lambda, alcance (LEGB), recursividad |
 | 04 | **Estructuras de datos** | Listas, tuplas, diccionarios, sets |
 | 05 | **POO** | Clases, objetos, dataclasses, herencia, polimorfismo, clases abstractas, encapsulamiento |
 | 06 | **Archivos** | Leer/escribir archivos, pathlib, CSV, JSON |
 | 07 | **Excepciones** | try/except/else/finally, raise ... from, excepciones personalizadas |
-| 08 | **Módulos** | import, pip, entornos virtuales |
+| 08 | **Módulos** | import, pip, entornos virtuales, pruebas con unittest, depuración |
 | 09 | **Avanzado** | Comprehensions, decoradores, generadores, gestores de contexto, anotaciones de tipos |
 
 Cada nivel termina con un proyecto guiado. [Básico · Gestor de notas](proyectos/gestor-notas/README.md) · [Intermedio · Gestor de estudiantes con JSON](proyectos/gestor-estudiantes/README.md) · [Avanzado · Reportes con CSV y SQLite](proyectos/reportes-notas/README.md)

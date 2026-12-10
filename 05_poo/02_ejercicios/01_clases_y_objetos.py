@@ -26,8 +26,9 @@
 # Crea una clase "Estudiante" con:
 #   - atributos: nombre, notas (lista vacía por defecto)
 #   - método agregar_nota(nota): agrega una nota a la lista
-#   - método promedio(): retorna el promedio de las notas
-#   - método aprobo(): retorna True si el promedio >= 13
+#   - método promedio(): retorna el promedio, o None si aún no hay notas
+#     (0 sería un promedio real; None significa "todavía no hay")
+#   - método aprobo(): retorna True si hay promedio y es >= 13
 #   - __str__: muestra nombre y promedio
 
 # TU CÓDIGO AQUÍ ↓

@@ -43,14 +43,18 @@ class Estudiante:
 
     def promedio(self):
         if not self.notas:
-            return 0
+            return None   # aún no hay notas (0 sería un promedio real)
         return sum(self.notas) / len(self.notas)
 
     def aprobo(self):
-        return self.promedio() >= 13
+        promedio = self.promedio()
+        return promedio is not None and promedio >= 13
 
     def __str__(self):
-        return f"{self.nombre} — Promedio: {self.promedio():.2f}"
+        promedio = self.promedio()
+        if promedio is None:
+            return f"{self.nombre} — Sin notas todavía"
+        return f"{self.nombre} — Promedio: {promedio:.2f}"
 
 e = Estudiante("Ana")
 e.agregar_nota(15)
