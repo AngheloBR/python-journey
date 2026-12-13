@@ -5,6 +5,18 @@ import sys
 
 BASE = Path(__file__).resolve().parent
 CASOS = {
+    "5": [(x + "\n", "Te escucho\nFin" if x == "pio" else "Fin")
+          for x in ("pio", "Pio", "pío", "", "pio ")],
+    "6": [(x + "\n", "Despegue" if x == "verde" else "Espera")
+          for x in ("verde", "rojo", "", "verde ", "Verde")],
+    "7": [(x + "\n", destino) for x, destino in
+          [("luna", "Cráter"), ("marte", "Dunas"), ("Luna", "Base"), ("", "Base"), ("sol", "Base")]],
+    "8": [(ruta + "\n" + sonido + "\n", final)
+          for ruta, sonido, final in [
+              ("luna", "pio", "Loro a bordo"), ("luna", "Pio", "Eco lunar"),
+              ("luna", "", "Eco lunar"), ("marte", "pio", "Radio marciana"),
+              ("marte", "eco", "Radio marciana"), ("sol", "pio", "Regreso a base"),
+              ("", "", "Regreso a base"), ("luna ", "pio", "Regreso a base")]],
     "1": [("", "Radio Órbita\n¿Me escuchan?")],
     "2": [("", "Pío\nPío")],
     "3": [(x + "\n", x) for x in ("Sol Azul", "007", "  Río  ", "", "Ñandú")],
@@ -12,6 +24,10 @@ CASOS = {
           [("Sol Azul", "Marte"), ("007", "Mar de Cristal"), ("Lía", "Perú"), ("Eco", "Luna")]],
 }
 PISTAS = {
+    "5": "¿Fin empieza al margen? Revisa las minúsculas de pio.",
+    "6": "Alinea else con if. Solo verde exacto permite despegar.",
+    "7": "Prueba con elif en la segunda pregunta para evitar dos destinos.",
+    "8": "Compara la señal solo dentro del bloque lunar. Revisa las columnas de los dos else.",
     "1": "Prueba una llamada a print por línea. Revisa la Ó y los signos.",
     "2": "Muestra voz sin comillas dos veces y deja Pío como valor inicial.",
     "3": "Usa input() sin pregunta. Conserva incluso los espacios.",
@@ -20,7 +36,7 @@ PISTAS = {
 ERRORES = {"NameError": "¿El nombre está escrito igual que cuando lo creaste?",
            "SyntaxError": "Revisa las parejas de comillas y paréntesis.",
            "EOFError": "Pediste más respuestas de las que tiene esta misión.",
-           "IndentationError": "En esta parte empieza cada línea al margen izquierdo."}
+           "IndentationError": "Revisa la sangría. Empieza al margen y añade cuatro espacios por cada bloque."}
 
 
 def comprobar(numero, archivo, entrada, esperado):
@@ -46,12 +62,13 @@ def comprobar(numero, archivo, entrada, esperado):
 
 def main():
     modo = sys.argv[1] if len(sys.argv) == 2 else ""
-    if modo not in (*CASOS, "todos", "referencia"):
-        print("Elige 1, 2, 3, 4, todos o referencia. Ejemplo → python3 viaje/probar.py 1")
+    grupos = {"parte1": "1234", "parte2": "5678", "todos": "12345678", "referencia": "12345678"}
+    if modo not in (*CASOS, *grupos):
+        print("Elige del 1 al 8, parte1, parte2, todos o referencia. Ejemplo → python3 viaje/probar.py 1")
         return 2
     carpeta = "soluciones" if modo == "referencia" else "retos"
     pendientes = 0
-    for n in ([modo] if modo in CASOS else CASOS):
+    for n in grupos.get(modo, modo):
         archivo = BASE / carpeta / f"0{n}.py"
         print(f"\nMisión 0{n} · {archivo.name}")
         if not archivo.is_file():
@@ -63,8 +80,10 @@ def main():
             continue
         print(f"Vuelve a viaje/clases/0{n}.md para abrir una pista.")
         pendientes += 1
-    if pendientes == 0 and modo in ("todos", "4"):
+    if pendientes == 0 and modo in ("parte1", "4"):
         print("¡Al aire! Sigue con viaje/ENTREGA.md.")
+    if pendientes == 0 and modo in ("parte2", "8", "todos"):
+        print("¡Viaje completo! Sigue con viaje/ENTREGA-2.md.")
     return int(pendientes > 0)
 
 

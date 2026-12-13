@@ -24,6 +24,8 @@ Casi. En `print("voz")` las comillas le piden a Python que copie las tres letras
 
 </details>
 
+**¿Ya encendiste la radio?** [Empieza la segunda parte](viaje/clases/05.md) · [Juega a En busca de Pío](viaje/JUGAR.md)
+
 ## Elige cómo empezar
 
 - **Estoy en el celular.** [Abre la primera clase](viaje/clases/01.md). Puedes resolver las preguntas aquí mismo, sin instalar nada.
@@ -41,6 +43,23 @@ Casi. En `print("voz")` las comillas le piden a Python que copie las tres letras
 
 [Prueba final en pareja o a tu ritmo](viaje/ENTREGA.md) · [Guía de instalación](docs/primeros-pasos.md)
 
-Esta primera parte está lista. En la siguiente exploraremos cómo tomar decisiones según la respuesta de quien escucha. El [curso anterior](https://github.com/AngheloBR/python-journey/tree/8417e2a03db3a7969c10c6c6b31588824caebc6c) sigue disponible. Los materiales de 2027 viven en `viaje/`.
+## Parte 2 · En busca de Pío
+
+[![Pío viaja entre dos mundos. Abre el juego.](viaje/arte/pio.svg)](viaje/JUGAR.md)
+
+El loro de Radio Órbita salió de paseo. Una ruta y un sonido deciden cómo termina la historia. ¿Puedes encontrar los cuatro finales?
+
+**[Jugar con pistas](viaje/JUGAR.md)** · [Proyecto final](viaje/clases/08.md) · [Inventar un quinto final](viaje/ENTREGA-2.md)
+
+| Parada | Tu misión | Idea nueva |
+|---|---|---|
+| [05 · El mensaje secreto](viaje/clases/05.md) | Contestar a una señal | `==`, `if` y sangría |
+| [06 · La luz del hangar](viaje/clases/06.md) | Elegir si despegar | `else` |
+| [07 · Dos planetas y una escala](viaje/clases/07.md) | Seleccionar un destino | `elif` |
+| [08 · En busca de Pío](viaje/clases/08.md) | Crear una aventura con cuatro finales | Condiciones anidadas |
+
+Para comprobar solo esta parte, ejecuta `python3 viaje/probar.py parte2`. [Cómo preparar el curso](viaje/EMPEZAR.md).
+
+El [curso anterior](https://github.com/AngheloBR/python-journey/tree/8417e2a03db3a7969c10c6c6b31588824caebc6c) sigue disponible. Los materiales de 2027 viven en `viaje/`.
 
 [AngheloBR](https://github.com/AngheloBR) · [Licencia](LICENSE)

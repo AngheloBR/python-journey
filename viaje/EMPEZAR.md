@@ -37,4 +37,8 @@ Si aparece `Hola, Luna`, cambia Luna por otro nombre, guarda y ejecuta otra vez.
 python3 viaje/probar.py 1
 ```
 
-El comprobador ejecuta tu ejercicio en otro proceso con tus permisos, le envía respuestas ficticias y compara lo que imprime. Solo usa archivos de confianza. Hay tres segundos por ejemplo. Mira la primera diferencia, cambia una cosa y vuelve a intentarlo. Para probar los cuatro retos usa `python3 viaje/probar.py todos`. Para comprobar los ejemplos incluidos usa `python3 viaje/probar.py referencia`. Tus archivos se conservan.
+El comprobador ejecuta tu ejercicio en otro proceso con tus permisos, le envía respuestas ficticias y compara lo que imprime. Solo usa archivos de confianza. Hay tres segundos por ejemplo. Mira la primera diferencia, cambia una cosa y vuelve a intentarlo. Para probar los cuatro retos usa `python3 viaje/probar.py parte1`. Para comprobar los ejemplos incluidos usa `python3 viaje/probar.py referencia`. Tus archivos se conservan.
+
+## Segunda parte
+
+[Continúa desde la clase 05](clases/05.md). Para revisar solo la segunda parte usa `python3 viaje/probar.py parte2`. Para revisar las ocho prácticas juntas usa `python3 viaje/probar.py todos`. Los ejercicios comparan texto exacto. Puedes repetirlos sin perder tus archivos.

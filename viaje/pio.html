@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>En busca de Pío · Python Journey</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d142b;color:#fff9ef;font:16px/1.5 system-ui,sans-serif}main{width:min(100% - 30px,960px);margin:22px auto}header{display:flex;align-items:center;justify-content:space-between;gap:8px}small,b{font:bold 12px monospace;letter-spacing:1.2px;color:#76f6d4}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(26px,4.6vw,42px);letter-spacing:-.04em}h2{font-size:21px}#count{font:600 14px monospace;color:#ffcc79}#layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}section{min-width:0}svg{width:100%;display:block;border-radius:22px;margin-bottom:16px}#ship{animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-7px)}}@media(prefers-reduced-motion:reduce){#ship{animation:none}}.row{display:flex;gap:7px;margin:6px 0 14px}button,input{min-width:0;border-radius:12px;color:inherit;border:1px solid #455b83;background:#1b294a;padding:11px;font:600 15px system-ui;width:100%;cursor:pointer}input{cursor:text;background:#101831;font:16px monospace}button:hover{background:#28416a}button[aria-pressed=true],.go{background:#76f6d4;color:#10182d;border-color:transparent}.go:hover{background:#adffe6}button:focus-visible,input:focus-visible{outline:3px solid #ffc878;outline-offset:2px}#guesses{display:grid;grid-template-columns:1fr 1fr;gap:7px}#guesses button{font-size:14px;padding:12px 3px}#console{background:#141f3c;border-radius:18px;padding:18px;align-self:start}#trace{display:block;font:clamp(12px,1.55vw,15px)/1.85 monospace;color:#bdcce8;white-space:pre;overflow:auto;padding:10px 0}#trace span{display:block;padding-left:6px;border-left:3px solid transparent}#trace .on{color:#76f6d4;border-color:currentColor;background:#183849}#trace .now{background:#ffcc79;color:#111833;border-color:#fa916f}#trace i{font-style:normal;color:#8392b3;margin-right:8px}.now i{color:#222!important}#help{border:none;background:transparent;color:#ffcc79;text-decoration:underline}#story{color:#ffda99;margin:10px 0}#stamps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px}#stamps span{font-size:13px;color:#b1bedb;border:1px dashed #596685;border-radius:9px;padding:4px 9px}#stamps .got{background:#76f6d4;color:#10182d;border-color:transparent}footer{font-size:14px;color:#b1bedb;margin:20px 0}#explain{margin-top:8px;min-height:52px}.micro{color:#b9c8e7;font-size:14px}#steps{margin:8px 0}details{margin-bottom:12px}summary{cursor:pointer}#art{background:#242b58}#sky{transition:fill .3s}#again{margin-top:10px}@media(max-width:760px){main{margin:14px auto}#layout{display:block}#console{margin-top:14px;padding:13px}#trace{font-size:clamp(11px,3.6vw,15px)}#count{font-size:12px}small{font-size:10px}button{padding:11px 6px}#stamps span{font-size:12px}}
+</style>
+<main><header><div><small>RADIO ÓRBITA   /   02</small><h1>En busca de Pío</h1></div><div id="count" aria-live="polite"></div></header>
+<div id="layout"><section>
+<svg id="art" viewBox="0 0 480 184" role="img" aria-label="Pío, un loro verde con casco espacial, entre la Luna y Marte">
+<rect id="sky" width="480" height="184" fill="#272f60"/>
+<g fill="#fff4d2"><circle cx="35" cy="24" r="2"/><circle cx="307" cy="36" r="2.5"/><circle cx="375" cy="143" r="2"/><circle cx="161" cy="133" r="2.5"/><circle cx="124" cy="86" r="2"/><path d="M143 13l3 10 10 3-10 3-3 10-3-10-10-3 10-3zM363 54l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></g>
+<ellipse cx="238" cy="94" rx="270" ry="48" transform="rotate(-13 238 94)" stroke="#becaff" stroke-opacity=".45" stroke-dasharray="6 6" fill="none"/>
+<circle cx="32" cy="161" r="79" fill="#b6c4ed"/><path d="M-10 107Q88 110 87 195H-10" fill="#8596cc"/><g fill="#6577ad"><ellipse cx="51" cy="132" rx="18" ry="11" transform="rotate(27 51 132)"/><ellipse cx="12" cy="162" rx="24" ry="14"/><ellipse cx="71" cy="178" rx="10" ry="7"/></g>
+<circle cx="460" cy="20" r="66" fill="#f88c70"/><path d="M395 10q30 12 50-5t50-6v22q-25-5-46 9t-54-3M403 54q25 7 45-4t37-4v35q-50 19-82-27" fill="#ce5d5a"/>
+<g id="ship"><path d="M212 135l-9 39 37-16 32 15-5-40" fill="#ff9a67"/><circle cx="237" cy="91" r="72" fill="#466098" stroke="#d6eaff" stroke-width="5"/>
+<path d="M183 122q7-23 18-34-10-55 44-50 42 5 32 57l-12 40-46 14z" fill="#62e5b7"/><path d="M222 99q24 12 3 37l-40-3z" fill="#14a995"/><path d="M231 49l-22-24q23-3 32 15l6-18q11 6 5 21" fill="#73efbe"/><circle cx="254" cy="70" r="19" fill="#fff5d6"/><circle cx="261" cy="68" r="9" fill="#111833"/><circle cx="264" cy="65" r="3" fill="white"/><path d="M273 75q30 4 19 33l-26-10z" fill="#ffd272"/><path d="M265 96l20 8q-11 15-22 5" fill="#ffa861"/>
+<path d="M177 83q4-28 24-40" stroke="white" stroke-width="7" stroke-linecap="round" opacity=".6" fill="none"/><path d="M153 116q83 22 168 0l-17 26q-69 38-134 0z" fill="#f9e8ce" stroke="#121a33" stroke-width="4"/><rect x="213" y="136" width="47" height="10" rx="5" fill="#172447"/><circle cx="222" cy="141" r="3" fill="#76f6d4"/><circle cx="232" cy="141" r="3" fill="#ff987e"/></g></svg>
+<p>El loro de la radio anda suelto por el espacio. Elige adónde enviar tu cápsula y qué sonido transmitir.</p>
+<b>1 · RUTA</b><div class="row" id="routes"></div>
+<b>2 · SEÑAL</b><div class="row" id="sounds"></div>
+<details><summary>Probar otras palabras</summary><div class="row"><label>Ruta<input id="route" value="luna" maxlength="24" autocomplete="off" spellcheck="false"></label><label>Señal<input id="sound" value="pio" maxlength="24" autocomplete="off" spellcheck="false"></label></div><p class="micro">Prueba Pio con mayúscula o deja una casilla vacía.</p></details>
+<h2>3 · ¿Qué imprimirá Python?</h2><div id="guesses"></div><button id="help">Dame una pista</button>
+<div id="story" role="status"></div></section>
+<section id="console"><small>RADIO EN DIRECTO / 08.py</small>
+<p id="data" style="overflow-wrap:anywhere"></p><code id="trace"></code>
+<div id="steps" hidden><button id="step" class="go">Seguir línea por línea</button><p id="explain" aria-live="polite"></p></div>
+<p class="micro" id="tip">Haz una predicción para ver qué camino toma el código.</p>
+<b>COLECCIÓN DE FINALES</b><div id="stamps"></div>
+<div id="finish" hidden>¡Cuatro finales encontrados! Ahora intenta escribir la radio en Python en tu archivo viaje/retos/08.py.</div>
+<button id="again" hidden>Probar otro viaje ↑</button></section></div>
+<footer>Simulador sin conexión · Las elecciones reproducen la lógica de la clase 08. El progreso se conserva mientras esta pestaña siga abierta. <button id="reset">Reiniciar la colección</button></footer></main>
+<script>
+const $=id=>document.getElementById(id)
+const code=["ruta = input()", "senal = input()", "if ruta == \"luna\":", "    if senal == \"pio\":", "        print(\"Loro a bordo\")", "    else:", "        print(\"Eco lunar\")", "elif ruta == \"marte\":", "    print(\"Radio marciana\")", "else:", "    print(\"Regreso a base\")"]
+const names=['Loro a bordo','Eco lunar','Radio marciana','Regreso a base']
+const stories=['Pío reconoce el saludo y pide una galleta espacial.','La Luna devuelve tu sonido. Quizá Pío reconozca otra señal.','Una emisora de Marte recibe tu mensaje y pone salsa.','La cápsula vuelve a la base. El mapa solo conoce luna y marte.']
+const found=new Set()
+let path=[],cursor=-1
+function option(id,label,fn){
+ const b=document.createElement('button')
+ b.textContent=label;b.onclick=fn;$(id).append(b)
+}
+for(const [box,key,values] of [['routes','route',['luna','marte','base']],['sounds','sound',['pio','eco','Pio']]]){
+ for(const v of values)option(box,v,()=>{$(key).value=v;refresh()})
+ $(key).oninput=refresh
+}
+names.forEach((v,i)=>option('guesses',v,()=>guess(i)))
+function journey(){
+ const r=$('route').value,s=$('sound').value
+ path=[[1,'La primera lectura guarda la ruta.'],[2,'La segunda guarda el sonido, incluso si después no se usa.']]
+ if(r==='luna'){
+  path.push([3,'Sí, la ruta es luna. Entramos al bloque lunar.'])
+  if(s==='pio'){path.push([4,'La señal coincide exactamente con pio.'],[5,'Aparece el loro. Se omiten las otras alternativas.']);return 0}
+  path.push([4,'La señal es distinta de pio.'],[6,'Elegimos el else interior, alineado con la pregunta de la señal.'],[7,'Se imprime el eco y termina el viaje.']);return 1
+ }
+ path.push([3,'La ruta no es luna. Saltamos el bloque del sonido entero.'])
+ if(r==='marte'){path.push([8,'Sí, estamos en marte.'],[9,'La señal no cambia este mensaje.']);return 2}
+ path.push([8,'La ruta tampoco es marte.'],[10,'Tomamos la última alternativa.'],[11,'Volvemos a casa.']);return 3
+}
+function paint(){
+ $('trace').replaceChildren()
+ code.forEach((line,i)=>{
+ const span=document.createElement('span'),num=document.createElement('i')
+ num.textContent=String(i+1).padStart(2,'0')
+ span.append(num,line)
+ const pos=path.findIndex(x=>x[0]===i+1)
+ if(pos>=0&&cursor>=0&&pos<=cursor)span.className=pos===cursor?'now':'on'
+ $('trace').append(span)
+ })
+}
+function stamps(){
+ $('count').textContent=found.size+' / 4 finales'
+ $('stamps').replaceChildren()
+ names.forEach((v,i)=>{const t=document.createElement('span');t.textContent=found.has(i)?'✓ '+v:'Final '+(i+1);if(found.has(i))t.className='got';$('stamps').append(t)})
+ $('finish').hidden=found.size!==4
+}
+function refresh(){
+ for(const [box,key] of [['routes','route'],['sounds','sound']])for(const b of $(box).children)b.setAttribute('aria-pressed',b.textContent===$(key).value)
+ $('data').textContent='Ruta '+JSON.stringify($('route').value)+' · Señal '+JSON.stringify($('sound').value)
+ $('story').textContent=$('explain').textContent=''
+ $('again').hidden=$('steps').hidden=true
+ $('tip').textContent='Haz una predicción para ver qué camino toma el código.'
+ $('step').textContent='Seguir línea por línea'
+ cursor=-1;path=[];paint();stamps()
+}
+function hint(){return $('route').value==='luna'?'Mira la línea 4. Las mayúsculas y los espacios también cuentan.':'Salta de la línea 3 a la 8. ¿La ruta coincide con marte?'}
+$('help').onclick=()=>{$('story').textContent=hint()}
+function guess(i){
+ refresh()
+ const result=journey()
+ if(i!==result){$('story').textContent='Prueba otra vez. '+hint();return}
+ found.add(i);stamps()
+ $('story').textContent='¡Acertaste! '+stories[i]
+ $('steps').hidden=$('again').hidden=false
+ $('tip').textContent='El amarillo marca la línea actual. El verde deja el rastro del viaje.'
+ $('step').focus({preventScroll:true})
+ $('console').scrollIntoView({block:'nearest'})
+}
+$('step').onclick=()=>{
+ cursor=(cursor+1)%path.length;paint()
+ $('explain').textContent='Línea '+path[cursor][0]+' · '+path[cursor][1]
+ $('step').textContent=cursor===path.length-1?'Repetir el recorrido':'Siguiente línea →'
+}
+$('again').onclick=()=>{refresh();$('routes').firstChild.focus();$('routes').scrollIntoView({block:'center'})}
+$('reset').onclick=()=>{found.clear();$('route').value='luna';$('sound').value='pio';refresh();scrollTo(0,0)}
+refresh()
+</script></html>
