@@ -24,7 +24,10 @@ Casi. En `print("voz")` las comillas le piden a Python que copie las tres letras
 
 </details>
 
-**16 de 32 clases previstas · 50 %**  
+**24 de 32 clases previstas · 75 %**
+
+[Crear funciones desde la clase 17](viaje/clases/17.md) · [Trabajar con archivos desde la clase 21](viaje/clases/21.md)
+
 [Aprender bucles desde la clase 09](viaje/clases/09.md) · [Organizar datos desde la clase 13](viaje/clases/13.md)
 
 **¿Ya encendiste la radio?** [Empieza la segunda parte](viaje/clases/05.md) · [Juega a En busca de Pío](viaje/JUGAR.md)
@@ -96,6 +99,40 @@ Guarda tres pedidos y reparte las cajas. ¿Qué pasará si dos van al mismo luga
 | [16 · Proyecto · Estación de envíos](viaje/clases/16.md) | Colecciones y bucles |
 
 Comprueba tus cuatro programas con `python3 viaje/probar.py parte4`.
+
+## Parte 5 · Agencia de viajes
+
+[![Agencia de viajes](viaje/arte/agencia.svg)](viaje/ENTREGA-5.md)
+
+Atiende dos pasajeros y sigue una llamada de función desde el mostrador hasta el plano de rutas.
+
+[Descargar el simulador](https://raw.githubusercontent.com/AngheloBR/python-journey/python-journey-2027/viaje/agencia.html) · [Jugar en GitHub y hacer la entrega](viaje/ENTREGA-5.md)
+
+| Parada | Aprenderás |
+|---|---|
+| [17 · El botón de bienvenida](viaje/clases/17.md) | `def`, parámetros y llamadas |
+| [18 · Una etiqueta para llevar](viaje/clases/18.md) | `return` y valores reutilizables |
+| [19 · El traductor de destinos](viaje/clases/19.md) | Composición de funciones |
+| [20 · Proyecto · Agencia de viajes](viaje/clases/20.md) | Módulos e importaciones |
+
+Comprueba tus prácticas con `python3 viaje/probar.py parte5`.
+
+## Parte 6 · Rescate de la bitácora
+
+[![Rescate de la bitácora](viaje/arte/bitacora.svg)](viaje/ENTREGA-6.md)
+
+Guarda tu viaje y aprende a distinguir un archivo ausente, un JSON roto y una ficha incompleta.
+
+[Descargar el simulador](https://raw.githubusercontent.com/AngheloBR/python-journey/python-journey-2027/viaje/bitacora.html) · [Jugar en GitHub y hacer la entrega](viaje/ENTREGA-6.md)
+
+| Parada | Aprenderás |
+|---|---|
+| [21 · La libreta que recuerda](viaje/clases/21.md) | Archivos de texto y `with` |
+| [22 · El número que se disfrazó](viaje/clases/22.md) | `try`, `except` y `else` |
+| [23 · Una cápsula de datos](viaje/clases/23.md) | Guardar JSON sin sobrescribir |
+| [24 · Proyecto · Rescate de la bitácora](viaje/clases/24.md) | Recuperar y validar datos |
+
+Comprueba tus prácticas con `python3 viaje/probar.py parte6`.
 
 El [curso anterior](https://github.com/AngheloBR/python-journey/tree/8417e2a03db3a7969c10c6c6b31588824caebc6c) sigue disponible. Los materiales de 2027 viven en `viaje/`.
 

@@ -41,7 +41,7 @@ El comprobador ejecuta tu ejercicio en otro proceso con tus permisos, le envía 
 
 ## Segunda parte
 
-[Continúa desde la clase 05](clases/05.md). Para revisar solo la segunda parte usa `python3 viaje/probar.py parte2`. Para revisar las dieciséis prácticas juntas usa `python3 viaje/probar.py todos`. Los ejercicios comparan texto exacto. Puedes repetirlos sin perder tus archivos.
+[Continúa desde la clase 05](clases/05.md). Para revisar solo la segunda parte usa `python3 viaje/probar.py parte2`. Para revisar las 24 prácticas juntas usa `python3 viaje/probar.py todos`. Los ejercicios comparan texto exacto. Puedes repetirlos sin perder tus archivos.
 
 ## Partes 3 y 4
 
@@ -59,3 +59,19 @@ python3 viaje/probar.py parte4
 En las clases 10 y 11 escribe un entero del 0 al 6. En las clases 13 y 16 hay que pulsar Enter tres veces, una por respuesta. Un programa que espera una línea puede no mostrar ninguna pregunta.
 
 Si tu bucle sigue escribiendo sin parar, pulsa Ctrl+C en la terminal. Busca qué cambia en cada vuelta. El comprobador corta los casos que tardan más de tres segundos. Compara las entradas y salidas de ejemplo. Para revisar la técnica que elegiste, abre la solución al terminar cada reto.
+
+## Partes 5 y 6
+
+[Funciones y módulos](clases/17.md) · [Archivos y excepciones](clases/21.md)
+
+En la clase 20 guarda `rutas.py` junto a `20.py` en `viaje/retos`. El comprobador compara las salidas. Abre también tu código para revisar si reutilizaste las funciones pedidas.
+
+Para trabajar con archivos, abre una copia del curso en una carpeta de práctica. Desde la terminal en esa carpeta, los ejemplos crean `pio_prueba.txt`, `pio_notas.txt` y `pio_viaje.json`. La libreta agrega líneas. La cápsula se crea una sola vez y se vuelve a leer en el proyecto 24. Para conservar tus ensayos, puedes cambiar el nombre de la cápsula antes de crear otra.
+
+```sh
+python3 viaje/probar.py parte5
+python3 viaje/probar.py parte6
+python3 viaje/probar.py todos
+```
+
+El comprobador prepara cada ejemplo en una carpeta temporal distinta. Los retos de archivos usan nombres relativos a esa carpeta y se comprueba también el contenido que dejan allí. Si ejecutas tu programa directamente se usa la carpeta actual de la terminal. El comprobador sigue ejecutando tu código con tus permisos. Usa solo ejercicios de confianza.

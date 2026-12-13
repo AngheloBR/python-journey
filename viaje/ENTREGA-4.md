@@ -51,6 +51,8 @@ python3 viaje/probar.py parte4
 
 **Reto creativo.** Guarda una copia como `mi_estacion.py` y agrega `"saturno": "C"` al diccionario. Prueba saturno, luna y saturno. Si necesitas cambiar el bucle, revisa primero si todavía tienes los tres billetes.
 
-Has llegado a la mitad del plan. Para revisar las 16 clases ejecuta `python3 viaje/probar.py todos`. Guarda un ejemplo que te sorprendió y explica qué aprendiste de él.
+Has llegado a la mitad del plan. Para revisar todas las clases publicadas ejecuta `python3 viaje/probar.py todos`. Guarda un ejemplo que te sorprendió y explica qué aprendiste de él.
 
 [Volver al mapa](../README.md)
+
+[Continuar con la agencia de viajes →](clases/17.md)

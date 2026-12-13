@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rescate de la bitácora · Python Journey</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#0d142b;color:#fff9ec;font:16px/1.45 system-ui,sans-serif}main{width:min(96% - 14px,980px);margin:24px auto}header{display:flex;align-items:center;gap:12px;justify-content:space-between}header svg{width:96px}small,b{color:#79f3d4;font:700 13px monospace;letter-spacing:1px}h1{font-size:clamp(25px,5vw,41px);letter-spacing:-.04em;margin:0}h2{font-size:18px;margin:0 0 10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}section,aside{min-width:0;background:#172344;border:1px solid #31446b;border-radius:21px;padding:17px}button,input,select{width:100%;min-width:0;border:1px solid #526892;border-radius:11px;background:#24365b;color:inherit;font:600 15px system-ui;padding:11px 6px}button,select{cursor:pointer}button:hover{background:#384e78}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffcd7e;outline-offset:2px}.row{display:flex;gap:7px;margin:10px 0;align-items:end}.row>*{flex:1;min-width:0}label{display:block;color:#e1e9ff;font-size:14px}input,select{margin-top:5px;font:16px monospace;color:#fff}#next,button[aria-pressed=true]{background:#79f3d4;color:#111833}#next{flex:1.7}#belt{display:flex;align-items:center;gap:6px;padding:16px 6px;min-height:84px;background:#0b142b;border-radius:12px;border-bottom:6px dashed #51658f;justify-content:center}#belt span{border:1px solid #586e98;border-radius:9px;padding:10px 2px;flex:1;max-width:116px;min-width:0;overflow-wrap:anywhere;text-align:center;font:bold 16px monospace}#belt .past{color:#79f3d4}#belt .lit{background:#ffce80;color:#111833;transform:translateY(-5px)}#meters div{background:#26365c;padding:9px 2px;text-align:center;border-radius:11px;font-size:13px}strong{display:block;color:#ffce80;font-size:20px;overflow-wrap:anywhere}pre{font:clamp(12px,1.53vw,15px)/1.65 monospace;background:#0c152d;border-radius:12px;padding:10px 4px;white-space:pre-wrap;overflow-wrap:anywhere;color:#d6e5ff;margin:9px 0}pre span{display:block;padding:0 4px}pre .lit{background:#ffce80;color:#0c152d}#why{min-height:68px;margin:12px 0;color:#ffe7b8}#out{padding:10px;color:#79f3d4}footer,.fine{font-size:14px;color:#bcc9e3}footer{margin:15px 0}#feedback{margin:8px 0;color:#ffce80}#quiz{margin-top:18px}#quiz p{margin:4px 0}#reset{background:transparent}#hint{border:none;background:none;color:#ffc977;text-decoration:underline}details{margin:10px 0}summary{cursor:pointer}#status{font:14px monospace;color:#a7b8da} @media(max-width:730px){.grid{display:block}aside{margin-top:14px}main{margin:12px auto}section,aside{padding:12px}header svg{width:64px}pre{font-size:clamp(11px,3.5vw,15px)}button{font-size:14px}#belt{gap:3px}#belt span{font-size:14px}small{font-size:11px}}
+#why,#out,#meters strong{overflow-wrap:anywhere;white-space:pre-wrap}#meters strong{font-size:16px}textarea{background:#0c152d;color:#ffdc92;width:100%;padding:10px;border-radius:10px;resize:vertical;font:16px monospace;margin:8px 0}textarea:disabled{opacity:.8}select{margin-bottom:9px}#belt{margin-top:13px}#belt span{font-size:14px}#swap,#repair{color:#ffda89}#code:empty{display:none}</style>
+<main><header><div><small>RADIO ÓRBITA / 06</small><h1>Rescate de la bitácora</h1></div><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="translate(100 100)"><g stroke="#101a36" stroke-width="6" stroke-linejoin="round" transform="rotate(12)"><rect x="-65" y="-70" width="129" height="144" rx="13" fill="#ff9780"/><rect x="-64" y="-64" width="124" height="130" rx="11" fill="#fff0c2"/><path d="M-66 53Q-63 42-51 42H63V-72H-50Q-66-72-66-57Z" fill="#86e9de"/><path d="M-39 42V-72"/><path d="M12-51l9 23 23 8-23 9-9 23-9-23-23-9 23-8z" fill="#ffd67b"/></g></g></svg></header>
+<p>Alguien dejó un archivo a medio escribir. Corrige el texto y vuelve a recorrer las tres etapas.</p>
+<div class="grid"><section><label>Cápsula de prueba<select id="sample"></select></label><label>Contenido virtual de pio_viaje.json<textarea rows="4" maxlength="600" spellcheck="false" id="json"></textarea></label><button id="repair">Cargar una ficha sana</button>
+<div id="belt" aria-label="Cinta"></div><div class="row" id="meters"></div>
+<div id="status"></div><div id="why" role="status"></div>
+<div class="row"><button id="back">← Atrás</button><button id="next">Avanzar →</button><button id="auto">▶ Auto</button></div>
+<button id="reset">Volver al inicio del recorrido</button>
+<div id="quiz"><b>MINIRRETO</b><p id="q"></p><div id="opts" class="row"></div><button id="hint">Una pista</button><div id="feedback" role="status"></div></div>
+</section><aside><b id="file"></b><pre id="code"></pre><div class="fine">El amarillo señala las líneas del paso actual.</div><h2>Salida del programa</h2><pre id="out"></pre><details><summary>Un experimento más</summary><p>Escribe [] en el editor. Luego prueba con {}. Ambos son JSON válidos. ¿En qué línea se rechaza cada uno?</p></details></aside></div>
+<footer>Simulación sin conexión. Reproduce la lógica de las soluciones incluidas. Para ejecutar tu propio Python, abre la carpeta viaje/retos. Usa JSON estándar y ejemplos pequeños. No se abre ningún archivo de tu equipo.</footer></main>
+<script>
+const $=id=>document.getElementById(id),sources={"24": ["import json", "", "", "def billete(ficha):", "    if not isinstance(ficha, dict):", "        return \"Ficha incompleta\"", "    nombre = ficha.get(\"nombre\")", "    destino = ficha.get(\"destino\")", "    if not isinstance(nombre, str) or not isinstance(destino, str):", "        return \"Ficha incompleta\"", "    if not nombre.strip() or not destino.strip():", "        return \"Ficha incompleta\"", "    return f\"{nombre.strip()} \u2192 {destino.strip()}\"", "", "", "try:", "    with open(\"pio_viaje.json\", \"r\", encoding=\"utf-8\") as archivo:", "        ficha = json.load(archivo)", "except FileNotFoundError:", "    print(\"Sin viaje\")", "except UnicodeDecodeError:", "    print(\"Texto ilegible\")", "except json.JSONDecodeError:", "    print(\"JSON inv\u00e1lido\")", "except OSError:", "    print(\"No se pudo leer\")", "else:", "    print(billete(ficha))"]}
+let frames=[],pos=0,timer,script,mode
+function make(parent,tag,text,cls=''){let el=document.createElement(tag);el.textContent=text;el.className=cls;$(parent).append(el);return el}
+function quiz(q,answers,correct,hint,ok){
+ $('q').textContent=q;$('opts').replaceChildren();$('feedback').textContent=''
+ $('hint').onclick=()=>{$('feedback').textContent=hint}
+ answers.forEach((v,i)=>make('opts','button',v).onclick=()=>{$('feedback').textContent=i===correct?'¡Acertaste! '+ok:'Prueba otra vez. '+hint})
+}
+function stop(){clearInterval(timer);timer=null;$('auto').textContent='▶ Auto'}
+function paint(){
+ script=frames[pos].file;let {belt,index,meters,lines,why,out}=frames[pos]
+ for(let el of ['belt','meters','code'])$(el).replaceChildren()
+ belt.forEach((v,i)=>make('belt','span',v,i===index?'lit':i<index?'past':''))
+ if(!belt.length)make('belt','div','Cinta vacía')
+ for(let [key,val] of Object.entries(meters)){const d=make('meters','div',key),s=document.createElement('strong');s.textContent=val;d.prepend(s)}
+ $('status').textContent='Paso '+(pos+1)+' de '+frames.length
+ $('why').textContent=why;$('file').textContent='SOLUCIÓN / '+script+'.py'
+ sources[script].forEach((x,i)=>make('code','span',x,lines.includes(i+1)?'lit':''))
+ $('out').textContent=out||'Todavía sin mensajes'
+ $('back').disabled=!pos
+ $('next').disabled=$('auto').disabled=pos===frames.length-1
+ if($('next').disabled)stop()
+}
+function start(){stop();pos=0;frames=[];build();paint()}
+$('next').onclick=()=>{stop();pos++;paint()}
+$('back').onclick=()=>{stop();pos--;paint()}
+$('reset').onclick=start
+$('auto').onclick=()=>{if(timer){stop();return}$('auto').textContent='Ⅱ Pausa';timer=setInterval(()=>{pos++;paint()},1500)}
+document.addEventListener('visibilitychange',stop)
+const samples=[
+ ['Viaje válido','{"nombre":" Pío ", "destino":" Luna "}'],
+ ['Sin archivo',''],['Texto ilegible',''],['Falta una llave','{"nombre":"Sol","destino":"Marte"'],
+ ['Ficha incompleta','{"nombre":"Sol","destino":"   "}'],['Es una carpeta','']]
+samples.forEach(([name],i)=>{const o=document.createElement('option');o.value=i;o.textContent=name;$('sample').append(o)})
+function choose(i){
+ $('sample').value=i;$('json').value=samples[i][1];$('json').disabled=[1,2,5].includes(i)
+ $('json').placeholder=$('json').disabled?'Este caso no permite leer texto.':'Prueba a escribir un objeto JSON'
+ start()
+}
+$('sample').onchange=()=>choose(+$('sample').value)
+$('json').oninput=start
+$('repair').onclick=()=>choose(0)
+$('sample').value=3;$('json').value=samples[3][1]
+function build(){
+ const i=+$('sample').value,raw=$('json').value
+ function add(index,lines,why,out=''){frames.push({file:'24',belt:['Abrir','Leer','Validar'],index,lines,why,meters:{},out})}
+ add(0,[16,17],'Primero intentamos abrir la cápsula en modo lectura. El archivo original queda intacto.')
+ let answer=0,hint='¿La cápsula existe como archivo de texto?'
+ if(i===1||i===5){
+  answer=0
+  add(0,i===1?[19,20]:[25,26],i===1?'Falta el archivo. FileNotFoundError se comprueba antes que OSError.':'Una carpeta no se puede leer como esta ficha. Entra el caso general OSError.',i===1?'Sin viaje':'No se pudo leer')
+ }else{
+  add(1,[18],'json.load intenta leer texto UTF-8 y convertirlo en datos.')
+  let data,valid=true
+  try{data=JSON.parse(raw)}catch{valid=false}
+  if(i===2||!valid){
+   answer=1;hint='Antes de ver los campos, revisa si se puede leer el texto y cerrar las llaves.'
+   add(1,i===2?[21,22]:[23,24],i===2?'Los bytes simulados no forman texto UTF-8.':'La sintaxis del JSON impide leer los campos. Revisa comillas, comas y llaves.',i===2?'Texto ilegible':'JSON inválido')
+  }else{
+   const obj=data!==null&&typeof data==='object'&&!Array.isArray(data)
+   const types=obj&&typeof data.nombre==='string'&&typeof data.destino==='string'
+   const ok=types&&data.nombre.trim()&&data.destino.trim()
+   answer=2;hint='Aunque los datos estén incompletos, si el JSON se pudo leer, llegamos a validar.'
+   add(2,[27,28,4,5],'La lectura terminó. El programa entrega la ficha a billete para revisar su forma.')
+   if(!obj)add(2,[5,6],'El valor leído no es un diccionario.','Ficha incompleta')
+   else if(!types)add(2,[7,8,9,10],'Se necesitan nombre y destino de tipo texto. Un número o un campo ausente no sirven.','Ficha incompleta')
+   else if(!ok)add(2,[11,12],'Después de quitar los espacios, un campo se quedó vacío.','Ficha incompleta')
+   else add(2,[13],'Ambos campos tienen texto. La copia que mostramos queda limpia.',data.nombre.trim()+' → '+data.destino.trim())
+  }
+ }
+ quiz('¿Cuál es la última etapa que alcanzará esta ficha?',['Abrir','Leer','Validar'],answer,hint,'Recorre el código para descubrir el mensaje exacto.')
+}
+
+start()
+</script></html>
