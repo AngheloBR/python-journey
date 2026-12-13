@@ -4,8 +4,11 @@ __pycache__/
 .env
 env/
 venv/
-estudiantes_practica.json
 .venv/
 *.egg-info/
-proyectos/reportes-notas/build/
-notas_practica.sqlite3*
+
+# Archivos locales de las prácticas de 2027
+pio_prueba.txt
+pio_notas.txt
+pio_viaje.json
+guardia-pio.jsonl

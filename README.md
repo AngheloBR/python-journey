@@ -39,7 +39,7 @@ Casi. En `print("voz")` las comillas le piden a Python que copie las tres letras
 Si recién llegas, basta con una clase. En cada una puedes hacer una predicción, abrir dos pistas y comparar tu intento con una solución explicada. Los HTML simulan los programas sin conexión. Los archivos `.py` sirven para escribir y ejecutar Python real.
 
 - **Estoy en el celular.** [Abre la primera clase](viaje/clases/01.md). Puedes resolver las preguntas aquí mismo, sin instalar nada.
-- **Quiero jugar.** [Descarga la radio interactiva](https://raw.githubusercontent.com/AngheloBR/python-journey/python-journey-2027/viaje/radio.html) y abre `radio.html` en tu navegador. Si ves el código, usa «Guardar enlace como…» o descarga el ZIP. Es un simulador con cuatro misiones y funciona sin conexión.
+- **Quiero jugar.** [Descarga la radio interactiva](https://raw.githubusercontent.com/AngheloBR/python-journey/main/viaje/radio.html) y abre `radio.html` en tu navegador. Si ves el código, usa «Guardar enlace como…» o descarga el ZIP. Es un simulador con cuatro misiones y funciona sin conexión.
 - **Quiero escribir código.** [Prepara tu primera práctica](viaje/EMPEZAR.md). Solo necesitas Python 3.10 o posterior y un editor de texto.
 
 ## Parte 1 · Radio Órbita
@@ -51,7 +51,7 @@ Si recién llegas, basta con una clase. En cada una puedes hacer una predicción
 | [03 · Alguien responde](viaje/clases/03.md) | Escuchar al público | `input()` |
 | [04 · Salimos al aire](viaje/clases/04.md) | Crear tu transmisión | Cadenas con `f` |
 
-[Prueba final en pareja o a tu ritmo](viaje/ENTREGA.md) · [Guía de instalación](docs/primeros-pasos.md)
+[Prueba final en pareja o a tu ritmo](viaje/ENTREGA.md) · [Guía de instalación](viaje/EMPEZAR.md)
 
 ## Parte 2 · En busca de Pío
 
@@ -76,7 +76,7 @@ Para comprobar solo esta parte, ejecuta `python3 viaje/probar.py parte2`. [Cómo
 
 Numera los robots, observa cómo se agota su batería y clasifica las piezas que llegan por la cinta.
 
-[Descargar el simulador](https://raw.githubusercontent.com/AngheloBR/python-journey/python-journey-2027/viaje/fabrica.html) · [Jugar desde GitHub y hacer la entrega](viaje/ENTREGA-3.md)
+[Descargar el simulador](https://raw.githubusercontent.com/AngheloBR/python-journey/main/viaje/fabrica.html) · [Jugar desde GitHub y hacer la entrega](viaje/ENTREGA-3.md)
 
 | Parada | Aprenderás |
 |---|---|
@@ -93,7 +93,7 @@ Comprueba tus cuatro programas con `python3 viaje/probar.py parte3`.
 
 Guarda tres pedidos y reparte las cajas. ¿Qué pasará si dos van al mismo lugar?
 
-[Descargar el simulador](https://raw.githubusercontent.com/AngheloBR/python-journey/python-journey-2027/viaje/estacion.html) · [Jugar desde GitHub y hacer la entrega](viaje/ENTREGA-4.md)
+[Descargar el simulador](https://raw.githubusercontent.com/AngheloBR/python-journey/main/viaje/estacion.html) · [Jugar desde GitHub y hacer la entrega](viaje/ENTREGA-4.md)
 
 | Parada | Aprenderás |
 |---|---|
@@ -110,7 +110,7 @@ Comprueba tus cuatro programas con `python3 viaje/probar.py parte4`.
 
 Atiende dos pasajeros y sigue una llamada de función desde el mostrador hasta el plano de rutas.
 
-[Descargar el simulador](https://raw.githubusercontent.com/AngheloBR/python-journey/python-journey-2027/viaje/agencia.html) · [Jugar en GitHub y hacer la entrega](viaje/ENTREGA-5.md)
+[Descargar el simulador](https://raw.githubusercontent.com/AngheloBR/python-journey/main/viaje/agencia.html) · [Jugar en GitHub y hacer la entrega](viaje/ENTREGA-5.md)
 
 | Parada | Aprenderás |
 |---|---|
@@ -127,7 +127,7 @@ Comprueba tus prácticas con `python3 viaje/probar.py parte5`.
 
 Guarda tu viaje y aprende a distinguir un archivo ausente, un JSON roto y una ficha incompleta.
 
-[Descargar el simulador](https://raw.githubusercontent.com/AngheloBR/python-journey/python-journey-2027/viaje/bitacora.html) · [Jugar en GitHub y hacer la entrega](viaje/ENTREGA-6.md)
+[Descargar el simulador](https://raw.githubusercontent.com/AngheloBR/python-journey/main/viaje/bitacora.html) · [Jugar en GitHub y hacer la entrega](viaje/ENTREGA-6.md)
 
 | Parada | Aprenderás |
 |---|---|
@@ -144,7 +144,7 @@ Comprueba tus prácticas con `python3 viaje/probar.py parte6`.
 
 Dos servidores comparten una sala. Sigue cada evento hasta el objeto que lo registra.
 
-[Descargar el simulador](https://raw.githubusercontent.com/AngheloBR/python-journey/python-journey-2027/viaje/sala.html) · [Jugar en GitHub y hacer la entrega](viaje/ENTREGA-7.md)
+[Descargar el simulador](https://raw.githubusercontent.com/AngheloBR/python-journey/main/viaje/sala.html) · [Jugar en GitHub y hacer la entrega](viaje/ENTREGA-7.md)
 
 | Parada | Aprenderás |
 |---|---|
@@ -161,7 +161,7 @@ Comprueba tus prácticas con `python3 viaje/probar.py parte7`.
 
 Practica con porcentajes inventados y luego consulta el disco y la RAM de tu propio Linux.
 
-[Descargar el simulador](https://raw.githubusercontent.com/AngheloBR/python-journey/python-journey-2027/viaje/monitor.html) · [Jugar en GitHub y hacer la entrega](viaje/ENTREGA-8.md)
+[Descargar el simulador](https://raw.githubusercontent.com/AngheloBR/python-journey/main/viaje/monitor.html) · [Jugar en GitHub y hacer la entrega](viaje/ENTREGA-8.md)
 
 | Parada | Aprenderás |
 |---|---|
@@ -172,6 +172,6 @@ Practica con porcentajes inventados y luego consulta el disco y la RAM de tu pro
 
 Comprueba tus prácticas con `python3 viaje/probar.py parte8`.
 
-El [curso anterior](https://github.com/AngheloBR/python-journey/tree/8417e2a03db3a7969c10c6c6b31588824caebc6c) sigue disponible. Los materiales de 2027 viven en `viaje/`.
+[Descargar el curso completo](https://github.com/AngheloBR/python-journey/archive/refs/heads/main.zip) · [Preparar la primera práctica](viaje/EMPEZAR.md)
 
 [AngheloBR](https://github.com/AngheloBR) · [Licencia](LICENSE)

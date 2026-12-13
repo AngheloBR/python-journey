@@ -4,7 +4,7 @@
 
 ![Estación de envíos](arte/estacion.svg)
 
-[Descargar estacion.html](https://raw.githubusercontent.com/AngheloBR/python-journey/python-journey-2027/viaje/estacion.html) · [Descargar el curso en ZIP](https://github.com/AngheloBR/python-journey/archive/refs/heads/python-journey-2027.zip)
+[Descargar estacion.html](https://raw.githubusercontent.com/AngheloBR/python-journey/main/viaje/estacion.html) · [Descargar el curso en ZIP](https://github.com/AngheloBR/python-journey/archive/refs/heads/main.zip)
 
 Abre el archivo HTML en tu navegador. Si aparece el código, guarda el enlace como archivo o extrae el ZIP y abre `viaje/estacion.html`. Funciona sin conexión. Es una simulación del programa de referencia. Para probar tu propio código usa Python.
 

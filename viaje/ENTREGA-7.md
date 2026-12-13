@@ -4,7 +4,7 @@
 
 ![Sala de control](arte/sala.svg)
 
-[Descargar sala.html](https://raw.githubusercontent.com/AngheloBR/python-journey/python-journey-2027/viaje/sala.html) · [Descargar todo el curso](https://github.com/AngheloBR/python-journey/archive/refs/heads/python-journey-2027.zip)
+[Descargar sala.html](https://raw.githubusercontent.com/AngheloBR/python-journey/main/viaje/sala.html) · [Descargar todo el curso](https://github.com/AngheloBR/python-journey/archive/refs/heads/main.zip)
 
 Abre el HTML en el navegador. Si aparece el código, guarda el enlace como archivo o extrae el ZIP y abre `viaje/sala.html`. El simulador funciona sin conexión. Las órdenes de terminal se ejecutan desde la carpeta del curso que contiene `viaje`.
 

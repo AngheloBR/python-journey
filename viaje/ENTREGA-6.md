@@ -4,7 +4,7 @@
 
 ![Rescate de la bitácora](arte/bitacora.svg)
 
-[Descargar bitacora.html](https://raw.githubusercontent.com/AngheloBR/python-journey/python-journey-2027/viaje/bitacora.html) · [Descargar todo el curso](https://github.com/AngheloBR/python-journey/archive/refs/heads/python-journey-2027.zip)
+[Descargar bitacora.html](https://raw.githubusercontent.com/AngheloBR/python-journey/main/viaje/bitacora.html) · [Descargar todo el curso](https://github.com/AngheloBR/python-journey/archive/refs/heads/main.zip)
 
 Abre el HTML en el navegador. Si aparece el código, guarda el enlace como archivo o extrae el ZIP y abre `viaje/bitacora.html`. El simulador funciona sin conexión. Las órdenes de terminal se ejecutan desde la carpeta del curso que contiene `viaje`.
 

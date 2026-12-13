@@ -2,9 +2,17 @@
 
 # Tu primer minuto en la cabina
 
-1. [Descarga esta edición en ZIP](https://github.com/AngheloBR/python-journey/archive/refs/heads/python-journey-2027.zip) y **extráela**. Abre en VS Code la carpeta que contiene `viaje` y el README.
+1. [Descarga esta edición en ZIP](https://github.com/AngheloBR/python-journey/archive/refs/heads/main.zip) y **extráela**. Abre en VS Code la carpeta que contiene `viaje` y el README.
 2. En el menú **Terminal → Nueva terminal**, abre el lugar donde darás órdenes a tu computadora. En Linux o macOS escribe `python3 --version`. En Windows prueba `py -3 --version`. Pulsa Enter.
-3. Si aparece Python 3.10 o superior, ya puedes empezar. Si falta Python, consulta la [guía de instalación](../docs/primeros-pasos.md). En Windows sustituye `python3` por `py -3` en las órdenes del curso.
+3. Si aparece Python 3.10 o superior, ya puedes empezar. Si falta Python, sigue los pasos de instalación de abajo. En Windows sustituye `python3` por `py -3` en las órdenes del curso.
+
+## Si te falta Python
+
+- **Fedora**. En la terminal ejecuta `sudo dnf install python3`.
+- **Debian o Ubuntu**. Ejecuta `sudo apt update` y después `sudo apt install python3`.
+- **Windows o macOS**. Descarga Python 3 desde [python.org](https://www.python.org/downloads/), abre el instalador y sigue sus pasos.
+
+Abre una terminal nueva y repite la comprobación de versión del paso 2. Si tu sistema ofrece una versión anterior a 3.10, usa un entorno con una versión compatible. Mientras tanto, puedes [jugar sin instalar Python](JUGAR.md).
 
 ## Enciende la radio
 
@@ -86,7 +94,6 @@ El comprobador prepara cada ejemplo en una carpeta temporal distinta. Los retos 
 | Comparar el resultado | Abre el número correspondiente en `viaje/soluciones/`. |
 | Usar módulos | En el reto 20 completa `rutas.py`. Para el 32 ya tienes `sensores.py`. Déjalos junto a sus ejercicios. |
 | Comprobar el progreso | Usa `viaje/probar.py` desde la terminal. |
-| Consultar prácticas anteriores a 2027 | Las carpetas originales siguen fuera de `viaje/`. |
 
 ```sh
 python3 viaje/probar.py parte7

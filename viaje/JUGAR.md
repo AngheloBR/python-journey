@@ -6,7 +6,7 @@
 
 **Tu misión es encontrar al loro y descubrir los otros tres finales.** Cada intento te enseña algo, incluso cuando el loro sigue perdido.
 
-[Descargar el juego](https://raw.githubusercontent.com/AngheloBR/python-journey/python-journey-2027/viaje/pio.html) · [Descargar la edición completa](https://github.com/AngheloBR/python-journey/archive/refs/heads/python-journey-2027.zip)
+[Descargar el juego](https://raw.githubusercontent.com/AngheloBR/python-journey/main/viaje/pio.html) · [Descargar la edición completa](https://github.com/AngheloBR/python-journey/archive/refs/heads/main.zip)
 
 Abre `pio.html` con tu navegador. Si el enlace muestra código, guarda el archivo con la extensión `.html` o extrae el ZIP y abre `viaje/pio.html`. El juego funciona sin conexión. Es una simulación del [programa del proyecto](soluciones/08.py). Puedes ejecutar la versión real con Python desde la [clase 08](clases/08.md).
 
