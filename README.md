@@ -24,7 +24,9 @@ Casi. En `print("voz")` las comillas le piden a Python que copie las tres letras
 
 </details>
 
-**24 de 32 clases previstas · 75 %**
+**Edición completa · 32 clases · 8 proyectos · 8 simuladores**
+
+[Conocer las clases de Python](viaje/clases/25.md) · [Jugar con el monitor](viaje/ENTREGA-8.md) · [Construir el proyecto final](viaje/clases/32.md)
 
 [Crear funciones desde la clase 17](viaje/clases/17.md) · [Trabajar con archivos desde la clase 21](viaje/clases/21.md)
 
@@ -33,6 +35,8 @@ Casi. En `print("voz")` las comillas le piden a Python que copie las tres letras
 **¿Ya encendiste la radio?** [Empieza la segunda parte](viaje/clases/05.md) · [Juega a En busca de Pío](viaje/JUGAR.md)
 
 ## Elige cómo empezar
+
+Si recién llegas, basta con una clase. En cada una puedes hacer una predicción, abrir dos pistas y comparar tu intento con una solución explicada. Los HTML simulan los programas sin conexión. Los archivos `.py` sirven para escribir y ejecutar Python real.
 
 - **Estoy en el celular.** [Abre la primera clase](viaje/clases/01.md). Puedes resolver las preguntas aquí mismo, sin instalar nada.
 - **Quiero jugar.** [Descarga la radio interactiva](https://raw.githubusercontent.com/AngheloBR/python-journey/python-journey-2027/viaje/radio.html) y abre `radio.html` en tu navegador. Si ves el código, usa «Guardar enlace como…» o descarga el ZIP. Es un simulador con cuatro misiones y funciona sin conexión.
@@ -133,6 +137,40 @@ Guarda tu viaje y aprende a distinguir un archivo ausente, un JSON roto y una fi
 | [24 · Proyecto · Rescate de la bitácora](viaje/clases/24.md) | Recuperar y validar datos |
 
 Comprueba tus prácticas con `python3 viaje/probar.py parte6`.
+
+## Parte 7 · Sala de control
+
+[![Sala de control](viaje/arte/sala.svg)](viaje/ENTREGA-7.md)
+
+Dos servidores comparten una sala. Sigue cada evento hasta el objeto que lo registra.
+
+[Descargar el simulador](https://raw.githubusercontent.com/AngheloBR/python-journey/python-journey-2027/viaje/sala.html) · [Jugar en GitHub y hacer la entrega](viaje/ENTREGA-7.md)
+
+| Parada | Aprenderás |
+|---|---|
+| [25 · Dos servidores y un molde](viaje/clases/25.md) | Clases, instancias y atributos |
+| [26 · El contador de visitas](viaje/clases/26.md) | Métodos y estado |
+| [27 · El turno más ocupado](viaje/clases/27.md) | Máximos y datos ausentes |
+| [28 · Proyecto · Sala de control](viaje/clases/28.md) | Composición de objetos |
+
+Comprueba tus prácticas con `python3 viaje/probar.py parte7`.
+
+## Parte 8 · Monitor Linux
+
+[![Monitor Linux](viaje/arte/monitor.svg)](viaje/ENTREGA-8.md)
+
+Practica con porcentajes inventados y luego consulta el disco y la RAM de tu propio Linux.
+
+[Descargar el simulador](https://raw.githubusercontent.com/AngheloBR/python-journey/python-journey-2027/viaje/monitor.html) · [Jugar en GitHub y hacer la entrega](viaje/ENTREGA-8.md)
+
+| Parada | Aprenderás |
+|---|---|
+| [29 · Una regla para medir discos](viaje/clases/29.md) | Porcentajes y uso del disco |
+| [30 · La memoria que aún puedes usar](viaje/clases/30.md) | Lectura de /proc/meminfo |
+| [31 · El semáforo de la guardia](viaje/clases/31.md) | Decisiones con datos incompletos |
+| [32 · Proyecto final · Monitor Linux](viaje/clases/32.md) | Automatización, CLI y JSON |
+
+Comprueba tus prácticas con `python3 viaje/probar.py parte8`.
 
 El [curso anterior](https://github.com/AngheloBR/python-journey/tree/8417e2a03db3a7969c10c6c6b31588824caebc6c) sigue disponible. Los materiales de 2027 viven en `viaje/`.
 

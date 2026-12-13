@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sala de control · Python Journey</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#0d142b;color:#fff9ec;font:16px/1.45 system-ui,sans-serif}main{width:min(96% - 14px,980px);margin:24px auto}header{display:flex;align-items:center;gap:12px;justify-content:space-between}header svg{width:96px}small,b{color:#79f3d4;font:700 13px monospace;letter-spacing:1px}h1{font-size:clamp(25px,5vw,41px);letter-spacing:-.04em;margin:0}h2{font-size:18px;margin:0 0 10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}section,aside{min-width:0;background:#172344;border:1px solid #31446b;border-radius:21px;padding:17px}button,input,select{width:100%;min-width:0;border:1px solid #526892;border-radius:11px;background:#24365b;color:inherit;font:600 15px system-ui;padding:11px 6px}button,select{cursor:pointer}button:hover{background:#384e78}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffcd7e;outline-offset:2px}.row{display:flex;gap:7px;margin:10px 0;align-items:end}.row>*{flex:1;min-width:0}label{display:block;color:#e1e9ff;font-size:14px}input,select{margin-top:5px;font:16px monospace;color:#fff}#next,button[aria-pressed=true]{background:#79f3d4;color:#111833}#next{flex:1.7}#belt{display:flex;align-items:center;gap:6px;padding:16px 6px;min-height:84px;background:#0b142b;border-radius:12px;border-bottom:6px dashed #51658f;justify-content:center}#belt span{border:1px solid #586e98;border-radius:9px;padding:10px 2px;flex:1;max-width:116px;min-width:0;overflow-wrap:anywhere;text-align:center;font:bold 16px monospace}#belt .past{color:#79f3d4}#belt .lit{background:#ffce80;color:#111833;transform:translateY(-5px)}#meters div{background:#26365c;padding:9px 2px;text-align:center;border-radius:11px;font-size:13px}strong{display:block;color:#ffce80;font-size:20px;overflow-wrap:anywhere}pre{font:clamp(12px,1.53vw,15px)/1.65 monospace;background:#0c152d;border-radius:12px;padding:10px 4px;white-space:pre-wrap;overflow-wrap:anywhere;color:#d6e5ff;margin:9px 0}pre span{display:block;padding:0 4px}pre .lit{background:#ffce80;color:#0c152d}#why{min-height:68px;margin:12px 0;color:#ffe7b8}#out{padding:10px;color:#79f3d4}footer,.fine{font-size:14px;color:#bcc9e3}footer{margin:15px 0}#feedback{margin:8px 0;color:#ffce80}#quiz{margin-top:18px}#quiz p{margin:4px 0}#reset{background:transparent}#hint{border:none;background:none;color:#ffc977;text-decoration:underline}details{margin:10px 0}summary{cursor:pointer}#status{font:14px monospace;color:#a7b8da} @media(max-width:730px){.grid{display:block}aside{margin-top:14px}main{margin:12px auto}section,aside{padding:12px}header svg{width:64px}pre{font-size:clamp(11px,3.5vw,15px)}button{font-size:14px}#belt{gap:3px}#belt span{font-size:14px}small{font-size:11px}}
+#why,#out,#meters strong{overflow-wrap:anywhere;white-space:pre-wrap}#meters strong{font-size:16px}textarea{background:#0c152d;color:#ffdc92;width:100%;padding:10px;border-radius:10px;resize:vertical;font:16px monospace;margin:8px 0}textarea:disabled{opacity:.8}select{margin-bottom:9px}#belt{margin-top:13px}#belt span{font-size:14px}#swap,#repair{color:#ffda89}#code:empty{display:none}#opts{display:grid;grid-template-columns:repeat(2,1fr)}input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:#79f3d4}input[type=range]{accent-color:#79f3d4;cursor:pointer;padding:0;height:30px}#events{letter-spacing:3px}#code span:empty{height:.65em}#why{min-height:92px}#belt span{font-size:14px}#meters strong{font-size:19px}#eventsRow button{padding:10px 2px}</style>
+<main><header><div><small>RADIO ÓRBITA / 07</small><h1>Sala de control</h1></div><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="translate(100 100)"><g stroke="#141d37" stroke-width="6"><rect x="-71" y="-81" width="142" height="162" rx="15" fill="#748bc9"/><g transform="translate(0 -50)"><rect x="-60" y="-19" width="120" height="38" rx="6" fill="#1b2b50"/><circle cx="-41" r="7" stroke="none" fill="#73edcb"/><path d="M-18 0H40" stroke="#829ada" stroke-dasharray="6 5" stroke-width="13"/></g><g transform="translate(0 0)"><rect x="-60" y="-19" width="120" height="38" rx="6" fill="#1b2b50"/><circle cx="-41" r="7" stroke="none" fill="#ffcd89"/><path d="M-18 0H40" stroke="#829ada" stroke-dasharray="6 5" stroke-width="13"/></g><g transform="translate(0 50)"><rect x="-60" y="-19" width="120" height="38" rx="6" fill="#1b2b50"/><circle cx="-41" r="7" stroke="none" fill="#73edcb"/><path d="M-18 0H40" stroke="#829ada" stroke-dasharray="6 5" stroke-width="13"/></g></g></g></svg></header>
+<p>Dos servidores comparten una sala. Cada evento llega a uno, al otro o a ninguno.</p>
+<div class="grid"><section><label>Eventos · hasta ocho símbolos<input id="events" value="ABA?" maxlength="8" autocomplete="off" spellcheck="false" autocapitalize="off"></label><div class="row" id="eventsRow"><button id="clear">Vaciar</button></div>
+<div id="belt" aria-label="Cinta"></div><div class="row" id="meters"></div>
+<div id="status"></div><div id="why" role="status"></div>
+<div class="row"><button id="back">← Atrás</button><button id="next">Avanzar →</button><button id="auto">▶ Auto</button></div>
+<button id="reset">Volver al inicio del recorrido</button>
+<div id="quiz"><b>MINIRRETO</b><p id="q"></p><div id="opts" class="row"></div><button id="hint">Una pista</button><div id="feedback" role="status"></div></div>
+</section><aside><b id="file"></b><pre id="code"></pre><div class="fine">El amarillo señala las líneas del paso actual.</div><h2>Salida del programa</h2><pre id="out"></pre><details><summary>Un experimento más</summary><p>Borra la cinta. Añade A, B y dos signos de pregunta. ¿Qué parte del código evita que un evento desconocido se cuente como una visita?</p></details></aside></div>
+<footer>Simulación sin conexión. Reproduce la lógica de las soluciones incluidas. Para ejecutar tu propio Python, abre la carpeta viaje/retos. Las letras distinguen mayúsculas de minúsculas.</footer></main>
+<script>
+const $=id=>document.getElementById(id),sources={"28": ["class Contador:", "    def __init__(self, nombre):", "        self.nombre = nombre", "        self.total = 0", "", "    def registrar(self):", "        self.total += 1", "", "    def resumen(self):", "        return f\"{self.nombre} {self.total}\"", "", "", "class Sala:", "    def __init__(self):", "        self.equipos = {\"A\": Contador(\"Luna\"), \"B\": Contador(\"Sol\")}", "", "    def recibir(self, clave):", "        equipo = self.equipos.get(clave)", "        if equipo is not None:", "            equipo.registrar()", "", "", "sala = Sala()", "for evento in input():", "    sala.recibir(evento)", "for clave in \"AB\":", "    print(sala.equipos[clave].resumen())"]}
+let frames=[],pos=0,timer,script,mode
+function make(parent,tag,text,cls=''){let el=document.createElement(tag);el.textContent=text;el.className=cls;$(parent).append(el);return el}
+function quiz(q,answers,correct,hint,ok){
+ $('q').textContent=q;$('opts').replaceChildren();$('feedback').textContent=''
+ $('hint').onclick=()=>{$('feedback').textContent=hint}
+ answers.forEach((v,i)=>make('opts','button',v).onclick=()=>{$('feedback').textContent=i===correct?'¡Acertaste! '+ok:'Prueba otra vez. '+hint})
+}
+function stop(){clearInterval(timer);timer=null;$('auto').textContent='▶ Auto'}
+function paint(){
+ script=frames[pos].file;let {belt,index,meters,lines,why,out}=frames[pos]
+ for(let el of ['belt','meters','code'])$(el).replaceChildren()
+ belt.forEach((v,i)=>make('belt','span',v,i===index?'lit':i<index?'past':''))
+ if(!belt.length)make('belt','div','Cinta vacía')
+ for(let [key,val] of Object.entries(meters)){const d=make('meters','div',key),s=document.createElement('strong');s.textContent=val;d.prepend(s)}
+ $('status').textContent='Paso '+(pos+1)+' de '+frames.length
+ $('why').textContent=why;$('file').textContent='SOLUCIÓN / '+script+'.py'
+ sources[script].forEach((x,i)=>make('code','span',x,lines.includes(i+1)?'lit':''))
+ $('out').textContent=out||'Todavía sin mensajes'
+ $('back').disabled=!pos
+ $('next').disabled=$('auto').disabled=pos===frames.length-1
+ if($('next').disabled)stop()
+}
+function start(){stop();pos=0;frames=[];build();paint()}
+$('next').onclick=()=>{stop();pos++;paint()}
+$('back').onclick=()=>{stop();pos--;paint()}
+$('reset').onclick=start
+$('auto').onclick=()=>{if(timer){stop();return}$('auto').textContent='Ⅱ Pausa';timer=setInterval(()=>{pos++;paint()},1500)}
+document.addEventListener('visibilitychange',stop)
+$('events').oninput=start
+for(let id of ['A','B','?']) make('eventsRow','button','+ '+id).onclick=()=>{if($('events').value.length<8){$('events').value+=id;start()}}
+$('clear').onclick=()=>{$('events').value='';start()}
+function build(){
+ let belt=Array.from($('events').value),a=0,b=0
+ function add(index,lines,why,out=''){
+ frames.push({file:'28',belt:belt.map(c=>c===' '?'␣':c),index,lines,why,out,meters:{'Luna · A':a,'Sol · B':b,'Ignorados':Math.max(0,Math.min(index+1,belt.length)-a-b)}})}
+ add(-1,[13,14,15,23],'La sala crea dos contadores. Ambos empiezan en cero. A pertenece a Luna y B a Sol.')
+ belt.forEach((ev,i)=>{
+ const known=ev==='A'||ev==='B'
+ if(ev==='A')a++
+ if(ev==='B')b++
+ add(i,known?[6,7,18,19,20,25]:[18,19,25],known?'La clave '+ev+' selecciona el objeto de '+(ev==='A'?'Luna':'Sol')+'. Solo ese contador suma una visita.':'La clave '+JSON.stringify(ev)+' no figura en el diccionario. No se llama a registrar.')
+ })
+ add(belt.length,[9,10,26,27],'Cada objeto prepara su resumen. Las visitas y los eventos ignorados suman '+belt.length+'.','Luna '+a+'\nSol '+b)
+ const x=[a,a+1,a? a-1:a+2].sort((u,v)=>u-v)
+ quiz('¿Cuántas visitas recibirá Luna?',x,x.indexOf(a),'Cuenta solo las A mayúsculas.','Ahora cambia una A por una B y compara los dos marcadores.')
+}
+
+start()
+</script></html>

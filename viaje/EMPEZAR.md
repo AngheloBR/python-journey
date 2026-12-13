@@ -41,7 +41,7 @@ El comprobador ejecuta tu ejercicio en otro proceso con tus permisos, le envía 
 
 ## Segunda parte
 
-[Continúa desde la clase 05](clases/05.md). Para revisar solo la segunda parte usa `python3 viaje/probar.py parte2`. Para revisar las 24 prácticas juntas usa `python3 viaje/probar.py todos`. Los ejercicios comparan texto exacto. Puedes repetirlos sin perder tus archivos.
+[Continúa desde la clase 05](clases/05.md). Para revisar solo la segunda parte usa `python3 viaje/probar.py parte2`. Para revisar las 32 prácticas juntas usa `python3 viaje/probar.py todos`. Los ejercicios comparan texto exacto. Puedes repetirlos sin perder tus archivos.
 
 ## Partes 3 y 4
 
@@ -75,3 +75,23 @@ python3 viaje/probar.py todos
 ```
 
 El comprobador prepara cada ejemplo en una carpeta temporal distinta. Los retos de archivos usan nombres relativos a esa carpeta y se comprueba también el contenido que dejan allí. Si ejecutas tu programa directamente se usa la carpeta actual de la terminal. El comprobador sigue ejecutando tu código con tus permisos. Usa solo ejercicios de confianza.
+
+## Partes 7 y 8
+
+[Objetos en la sala de control](clases/25.md) · [Monitor Linux](clases/29.md) · [Entrega final](ENTREGA-8.md)
+
+| Si quieres… | Usa estos archivos |
+|---|---|
+| Resolver los retos | Edita `viaje/retos/01.py` a `32.py` en tu copia. Los comentarios iniciales son pistas. |
+| Comparar el resultado | Abre el número correspondiente en `viaje/soluciones/`. |
+| Usar módulos | En el reto 20 completa `rutas.py`. Para el 32 ya tienes `sensores.py`. Déjalos junto a sus ejercicios. |
+| Comprobar el progreso | Usa `viaje/probar.py` desde la terminal. |
+| Consultar prácticas anteriores a 2027 | Las carpetas originales siguen fuera de `viaje/`. |
+
+```sh
+python3 viaje/probar.py parte7
+python3 viaje/probar.py parte8
+python3 viaje/probar.py todos
+```
+
+El comprobador contrasta resultados de ejemplo. Algunas soluciones distintas pueden dar las mismas salidas. Para practicar el diseño, explica también qué objeto guarda el estado, qué método lo cambia y qué función obtiene los datos. Las pruebas del monitor usan entradas de práctica para que el resultado no dependa de la carga de tu máquina.

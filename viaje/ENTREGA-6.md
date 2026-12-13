@@ -75,6 +75,8 @@ Si al final aparece Marte, revisa el modo de apertura de la clase 23. La primera
 - [ ] Sé explicar la diferencia entre un archivo ausente y uno vacío.
 - [ ] Reparé una ficha en el simulador sin mirar la solución.
 
-Prueba esta parte con `python3 viaje/probar.py parte6`. Comprueba las 24 clases con `python3 viaje/probar.py todos`.
+Prueba esta parte con `python3 viaje/probar.py parte6`. Comprueba todas las clases con `python3 viaje/probar.py todos`.
 
 [Volver al mapa](../README.md)
+
+[Continuar con la sala de control →](clases/25.md)

@@ -20,7 +20,49 @@ def leer(datos, mensaje):
     return ("", mensaje, VIAJE, datos, datos)
 
 
+def consola(argumentos, entrada, esperado):
+    return entrada, esperado, None, None, None, argumentos.split()
+
+
+DEMO = [
+    "OK | Disco usado 42% | RAM disponible 55%",
+    "AVISO | Disco usado 82% | RAM disponible 50%",
+    "PENDIENTE | Disco usado ? | RAM disponible 50%",
+    "ALERTA | Disco usado 94% | RAM disponible ?",
+]
+
 CASOS = {
+    "25": [(a+"\n"+b+"\n", f"Equipo {a}\nEquipo {b}") for a, b in
+           [("Luna Azul","Sol"), ("Pío","Pío"), ("","A"), ("01","02"), (" Sol ", "Luz")]],
+    "26": [(x+"\n", f"Visitas {n}") for x,n in [("",0), ("R",1), ("Rr.R",2),
+           ("rrr",0), ("RRR",3), ("R R",2)]],
+    "27": [(x+"\n", y) for x,y in [("", "Sin datos"), ("   ", "Sin datos"), ("0","Pico 0%"),
+           ("9 12 0","Pico 12%"), ("100 4 5","Pico 100%"), ("2 2 2","Pico 2%"), ("0  5  17","Pico 17%")]],
+    "28": [(x+"\n", f"Luna {a}\nSol {b}") for x,a,b in [("",0,0), ("ABA?",2,1),
+           ("BBB",0,3), ("A",1,0), (" a b ",0,0), ("BBABAA",3,3), ("?A B?",1,1)]],
+    "29": [(f"{a}\n{b}\n", y) for a,b,y in [(3,4,"75%"),(2,3,"66%"),(0,20,"0%"),(1,1,"100%"),
+           (0,0,"?"),(-1,2,"?"),(3,2,"?"),(0,-1,"?"),(123456789,200000000,"61%")]],
+    "30": [("MemTotal: 8000 kB\nMemFree: 200 kB\nMemAvailable: 6000 kB\n\n","75%"),
+           ("MemAvailable: 2 kB\nMemTotal: 3 kB","66%"), ("","?"),("MemTotal: 8 kB\n","?"),
+           ("MemTotal: 0 kB\nMemAvailable: 0 kB","?"),
+           ("MemTotal: 5 kB\nMemAvailable: 0 kB\n\nMemTotal: 1 kB","0%"),
+           *[("MemTotal: 10 kB\nMemAvailable: "+x, "?")
+             for x in ("2 MB","12 kB","-1 kB","1 kB\nMemAvailable: 2 kB","x kB","1 kB extra","1","")]],
+    "31": [(f"{d}\n{r}\n", e) for d,r,e in [(0,100,"OK"),(79,21,"OK"),(80,21,"AVISO"),
+           (79,20,"AVISO"),(89,11,"AVISO"),(90,11,"ALERTA"),(1,10,"ALERTA"),(0,0,"ALERTA"),
+           ("?",10,"ALERTA"),(90,"?","ALERTA"),(85,"?","PENDIENTE"),("?",15,"PENDIENTE"),
+           ("?","?","PENDIENTE"),(100,100,"ALERTA")]],
+    "32": [consola("", "", DEMO[0]), consola("--demo --muestras 5", "", "\n".join(DEMO+[DEMO[0]])),
+           consola("--ficha", "82\n50\n", DEMO[1]), consola("--ficha", "?\n50\n", DEMO[2]),
+           consola("--ficha --muestras 2", "?\n10\n90\n?\n",
+                   "ALERTA | Disco usado ? | RAM disponible 10%\nALERTA | Disco usado 90% | RAM disponible ?"),
+           consola("--ficha --json", "0\n100\n", [{"estado":"OK","disco":0,"ram":100}]),
+           consola("--json --demo --muestras 4", "", [
+               {"estado":"OK","disco":42,"ram":55},{"estado":"AVISO","disco":82,"ram":50},
+               {"estado":"PENDIENTE","disco":None,"ram":50},{"estado":"ALERTA","disco":94,"ram":None}]),
+           *[consola("--ficha", dato, None) for dato in ("101\n55\n","10\n","-1\n40\n","0\ntexto\n")],
+           consola("--muestras 0","",None), consola("--muestras 11","",None),
+           consola("--demo --local","",None)],
     "17": [(f"{a}\n{b}\n", f"Hola, {a}!\nHola, {b}!")
            for a, b in [("Pío", "Sol"), ("Ada Azul", "Leo"), ("", "A"), ("A", "A"), ("007", " B ")]],
     "18": [(f"{a}\n{b}\n", f"Sale {a} → {b}\nCopia {a} → {b}")
@@ -92,6 +134,14 @@ CASOS = {
           [("Sol Azul", "Marte"), ("007", "Mar de Cristal"), ("Lía", "Perú"), ("Eco", "Luna")]],
 }
 PISTAS = {
+    "25": "Crea una instancia por equipo y lee el atributo nombre de cada una.",
+    "26": "Crea el contador antes del bucle y llama a registrar solo para R.",
+    "27": "Distingue None de cero. Convierte las palabras en números antes de comparar.",
+    "28": "Revisa que cada servidor tenga su propio contador e ignora eventos desconocidos.",
+    "29": "Comprueba parte y total antes de multiplicar por cien y dividir.",
+    "30": "Comprueba claves, repeticiones y unidades. Usa MemAvailable como numerador.",
+    "31": "Comprueba alertas antes que incógnitas. No confundas RAM disponible con uso.",
+    "32": "Revisa el modo, el número de muestras y cómo representas los datos ausentes.",
     "17": "Llama a la misma función dos veces con una entrada diferente cada vez.",
     "18": "¿Tu función devuelve el texto con return? Reutiliza el valor en las dos líneas.",
     "19": "Limpia los extremos y pasa el texto a minúsculas antes de consultar el plano.",
@@ -125,7 +175,7 @@ ERRORES = {"IndexError": "Revisa si esa posición existe. La primera posición e
            "IndentationError": "Revisa la sangría. Empieza al margen y añade cuatro espacios por cada bloque."}
 
 
-def comprobar(numero, archivo, entrada, esperado, nombre=None, antes=None, despues=None):
+def comprobar(numero, archivo, entrada, esperado, nombre=None, antes=None, despues=None, argumentos=()):
     with TemporaryDirectory(prefix="viaje-") as tmp:
         mesa = Path(tmp)
         if nombre:
@@ -136,7 +186,7 @@ def comprobar(numero, archivo, entrada, esperado, nombre=None, antes=None, despu
                 ruta.write_bytes(antes)
             elif antes is not None:
                 ruta.write_text(antes, encoding="utf-8")
-        if not ejecutar(numero, archivo, entrada, esperado, mesa):
+        if not ejecutar(numero, archivo, entrada, esperado, mesa, argumentos):
             if nombre:
                 print("Caso inicial", "carpeta" if antes is CARPETA else repr(antes))
             return False
@@ -160,10 +210,10 @@ def comprobar(numero, archivo, entrada, esperado, nombre=None, antes=None, despu
         return bien
 
 
-def ejecutar(numero, archivo, entrada, esperado, mesa):
+def ejecutar(numero, archivo, entrada, esperado, mesa, argumentos):
     # Una salida repetitiva no debe llenar la memoria del comprobador.
     with TemporaryFile() as salida, TemporaryFile() as errores:
-        proceso = subprocess.Popen([sys.executable, "-B", "-X", "utf8", str(archivo)],
+        proceso = subprocess.Popen([sys.executable, "-B", "-X", "utf8", str(archivo), *argumentos],
                                    stdin=subprocess.PIPE, stdout=salida, stderr=errores, cwd=mesa)
         try:
             proceso.communicate(entrada.encode(), timeout=3)
@@ -176,6 +226,22 @@ def ejecutar(numero, archivo, entrada, esperado, mesa):
         errores.seek(0)
         normal = salida.read(2000).decode(errors="replace").replace("\r\n", "\n")
         error = errores.read(2000).decode(errors="replace")
+    if numero == "32":
+        if esperado is None and proceso.returncode == 2 and error and not normal:
+            return True
+        if esperado is None or proceso.returncode or error or isinstance(esperado, list):
+            if isinstance(esperado, list) and not proceso.returncode and not error:
+                try:
+                    filas = [json.loads(linea) for linea in normal.splitlines()]
+                    if json.dumps(filas, sort_keys=True) == json.dumps(esperado, sort_keys=True):
+                        return True
+                except ValueError:
+                    pass
+            print("Opciones", argumentos, "Entrada", repr(entrada))
+            print("Esperaba", esperado if esperado is not None else "error de uso con código 2")
+            print("Recibí", proceso.returncode, normal, error)
+            print(PISTAS[numero])
+            return False
     if proceso.returncode or error:
         ultimo = (error.strip().splitlines() or ["Programa interrumpido"])[-1]
         print(ultimo, ERRORES.get(ultimo.split(":")[0], PISTAS[numero]), sep="\n")
@@ -192,10 +258,10 @@ def ejecutar(numero, archivo, entrada, esperado, mesa):
 def main():
     modo = sys.argv[1] if len(sys.argv) == 2 else ""
     numeros = sorted(CASOS, key=int)
-    grupos = {f"parte{i + 1}": numeros[i*4:i*4+4] for i in range(6)}
+    grupos = {f"parte{i + 1}": numeros[i*4:i*4+4] for i in range(8)}
     grupos.update(todos=numeros, referencia=numeros)
     if modo not in (*CASOS, *grupos):
-        print("Elige del 1 al 24, parte1 a parte6, todos o referencia. Ejemplo → python3 viaje/probar.py 1")
+        print("Elige del 1 al 32, parte1 a parte8, todos o referencia. Ejemplo → python3 viaje/probar.py 1")
         return 2
     carpeta = "soluciones" if modo == "referencia" else "retos"
     pendientes = 0
@@ -221,8 +287,12 @@ def main():
         print("¡Envíos listos! Sigue con viaje/ENTREGA-4.md.")
     if pendientes == 0 and modo in ("parte5", "20"):
         print("¡Agencia abierta! Sigue con viaje/ENTREGA-5.md.")
-    if pendientes == 0 and modo in ("parte6", "24", "todos"):
+    if pendientes == 0 and modo in ("parte6", "24"):
         print("¡Bitácora revisada! Sigue con viaje/ENTREGA-6.md.")
+    if pendientes == 0 and modo in ("parte7", "28"):
+        print("¡Sala lista! Sigue con viaje/ENTREGA-7.md.")
+    if pendientes == 0 and modo in ("parte8", "32", "todos"):
+        print("¡Monitor listo! Cierra tu guardia en viaje/ENTREGA-8.md.")
     return int(pendientes > 0)
 
 
