@@ -24,6 +24,9 @@ Casi. En `print("voz")` las comillas le piden a Python que copie las tres letras
 
 </details>
 
+**16 de 32 clases previstas · 50 %**  
+[Aprender bucles desde la clase 09](viaje/clases/09.md) · [Organizar datos desde la clase 13](viaje/clases/13.md)
+
 **¿Ya encendiste la radio?** [Empieza la segunda parte](viaje/clases/05.md) · [Juega a En busca de Pío](viaje/JUGAR.md)
 
 ## Elige cómo empezar
@@ -59,6 +62,40 @@ El loro de Radio Órbita salió de paseo. Una ruta y un sonido deciden cómo ter
 | [08 · En busca de Pío](viaje/clases/08.md) | Crear una aventura con cuatro finales | Condiciones anidadas |
 
 Para comprobar solo esta parte, ejecuta `python3 viaje/probar.py parte2`. [Cómo preparar el curso](viaje/EMPEZAR.md).
+
+## Parte 3 · Fábrica de robots
+
+[![Fábrica de robots](viaje/arte/fabrica.svg)](viaje/ENTREGA-3.md)
+
+Numera los robots, observa cómo se agota su batería y clasifica las piezas que llegan por la cinta.
+
+[Descargar el simulador](https://raw.githubusercontent.com/AngheloBR/python-journey/python-journey-2027/viaje/fabrica.html) · [Jugar desde GitHub y hacer la entrega](viaje/ENTREGA-3.md)
+
+| Parada | Aprenderás |
+|---|---|
+| [09 · La cinta transportadora](viaje/clases/09.md) | `for` y texto |
+| [10 · ¿Dónde está el robot cero?](viaje/clases/10.md) | `range` e `int` |
+| [11 · La batería de Pío](viaje/clases/11.md) | `while` y condiciones de salida |
+| [12 · Proyecto · La fábrica de robots](viaje/clases/12.md) | Contadores y decisiones |
+
+Comprueba tus cuatro programas con `python3 viaje/probar.py parte3`.
+
+## Parte 4 · Estación de envíos
+
+[![Estación de envíos](viaje/arte/estacion.svg)](viaje/ENTREGA-4.md)
+
+Guarda tres pedidos y reparte las cajas. ¿Qué pasará si dos van al mismo lugar?
+
+[Descargar el simulador](https://raw.githubusercontent.com/AngheloBR/python-journey/python-journey-2027/viaje/estacion.html) · [Jugar desde GitHub y hacer la entrega](viaje/ENTREGA-4.md)
+
+| Parada | Aprenderás |
+|---|---|
+| [13 · Una mochila con memoria](viaje/clases/13.md) | Listas e índices |
+| [14 · Dos datos, un billete](viaje/clases/14.md) | Tuplas y desempaquetado |
+| [15 · El plano de los muelles](viaje/clases/15.md) | Diccionarios y `get` |
+| [16 · Proyecto · Estación de envíos](viaje/clases/16.md) | Colecciones y bucles |
+
+Comprueba tus cuatro programas con `python3 viaje/probar.py parte4`.
 
 El [curso anterior](https://github.com/AngheloBR/python-journey/tree/8417e2a03db3a7969c10c6c6b31588824caebc6c) sigue disponible. Los materiales de 2027 viven en `viaje/`.
 

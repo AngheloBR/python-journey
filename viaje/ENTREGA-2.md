@@ -68,3 +68,5 @@ else:
 El comprobador compara las salidas con ejemplos. Para revisar cómo llegaste a ellas, señala qué líneas se ejecutan en tu código para el viaje lunar. Tu planeta inventado se prueba aparte.
 
 [Volver al inicio](../README.md)
+
+[Continuar con la fábrica →](clases/09.md)

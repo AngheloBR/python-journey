@@ -41,4 +41,21 @@ El comprobador ejecuta tu ejercicio en otro proceso con tus permisos, le envía 
 
 ## Segunda parte
 
-[Continúa desde la clase 05](clases/05.md). Para revisar solo la segunda parte usa `python3 viaje/probar.py parte2`. Para revisar las ocho prácticas juntas usa `python3 viaje/probar.py todos`. Los ejercicios comparan texto exacto. Puedes repetirlos sin perder tus archivos.
+[Continúa desde la clase 05](clases/05.md). Para revisar solo la segunda parte usa `python3 viaje/probar.py parte2`. Para revisar las dieciséis prácticas juntas usa `python3 viaje/probar.py todos`. Los ejercicios comparan texto exacto. Puedes repetirlos sin perder tus archivos.
+
+## Partes 3 y 4
+
+[Bucles desde la clase 09](clases/09.md) · [Colecciones desde la clase 13](clases/13.md)
+
+Los archivos del 01 al 09 llevan un cero al principio. El comprobador recibe el número sin ese cero. Prueba las órdenes de una en una.
+
+```sh
+python3 viaje/retos/09.py
+python3 viaje/probar.py 9
+python3 viaje/probar.py parte3
+python3 viaje/probar.py parte4
+```
+
+En las clases 10 y 11 escribe un entero del 0 al 6. En las clases 13 y 16 hay que pulsar Enter tres veces, una por respuesta. Un programa que espera una línea puede no mostrar ninguna pregunta.
+
+Si tu bucle sigue escribiendo sin parar, pulsa Ctrl+C en la terminal. Busca qué cambia en cada vuelta. El comprobador corta los casos que tardan más de tres segundos. Compara las entradas y salidas de ejemplo. Para revisar la técnica que elegiste, abre la solución al terminar cada reto.
