@@ -1,0 +1,40 @@
+[Inicio](../README.md) · [Primera clase →](clases/01.md)
+
+# Tu primer minuto en la cabina
+
+1. [Descarga esta edición en ZIP](https://github.com/AngheloBR/python-journey/archive/refs/heads/python-journey-2027.zip) y **extráela**. Abre en VS Code la carpeta que contiene `viaje` y el README.
+2. En el menú **Terminal → Nueva terminal**, abre el lugar donde darás órdenes a tu computadora. En Linux o macOS escribe `python3 --version`. En Windows prueba `py -3 --version`. Pulsa Enter.
+3. Si aparece Python 3.10 o superior, ya puedes empezar. Si falta Python, consulta la [guía de instalación](../docs/primeros-pasos.md). En Windows sustituye `python3` por `py -3` en las órdenes del curso.
+
+## Enciende la radio
+
+Abre `viaje/retos/01.py`. Verás una línea que empieza por `#`. Es una nota para ti y puedes dejarla allí. Debajo escribe esto y guarda con Ctrl+S o Cmd+S.
+
+```python
+print("Hola, Luna")
+```
+
+En la terminal ejecuta la siguiente orden. El archivo contiene las instrucciones en Python y la terminal sirve para decirle a Python qué archivo abrir.
+
+```sh
+python3 viaje/retos/01.py
+```
+
+Si aparece `Hola, Luna`, cambia Luna por otro nombre, guarda y ejecuta otra vez. Después [entra a la clase 01](clases/01.md) para descubrir el mensaje que pide el primer reto.
+
+## Cuando algo se atasca
+
+| Lo que ves | Qué probar |
+|---|---|
+| `>>>` | Estás dentro de Python. Escribe `exit()` y pulsa Enter para volver a la terminal. |
+| `can't open file` | Abre la terminal en la carpeta que contiene `viaje`. Comprueba que el archivo termine en `.py`. |
+| Aparece el mensaje anterior | Guarda el archivo que editaste y vuelve a ejecutarlo. |
+| El cursor parpadea en la clase 03 o 04 | Escribe una respuesta y pulsa Enter. Tu radio está escuchando. |
+
+## Comprueba tu trabajo
+
+```sh
+python3 viaje/probar.py 1
+```
+
+El comprobador ejecuta tu ejercicio en otro proceso con tus permisos, le envía respuestas ficticias y compara lo que imprime. Solo usa archivos de confianza. Hay tres segundos por ejemplo. Mira la primera diferencia, cambia una cosa y vuelve a intentarlo. Para probar los cuatro retos usa `python3 viaje/probar.py todos`. Para comprobar los ejemplos incluidos usa `python3 viaje/probar.py referencia`. Tus archivos se conservan.

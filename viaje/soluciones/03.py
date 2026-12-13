@@ -1,0 +1,2 @@
+apodo = input()
+print(apodo)

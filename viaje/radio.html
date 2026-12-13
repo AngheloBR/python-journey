@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radio Órbita · Python Journey 2027</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff9ec;background:radial-gradient(ellipse at 75% 0%,#212e58,transparent 55%),#0e142a;font:17px/1.5 system-ui,sans-serif;min-height:100vh}main{width:min(100% - 32px,660px);margin:auto;padding:28px 0}header{display:flex;align-items:center;justify-content:space-between}svg{width:24%;transform:rotate(-8deg)}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(28px,6vw,46px);letter-spacing:-.05em}h2{font-size:24px}small{letter-spacing:.14em;color:#72f5ce;font:bold 12px monospace}nav,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 24px}.grid{grid-template-columns:1fr 1fr;margin:14px 0}button,input,pre{font:inherit;color:inherit;background:#1d294b;border:1px solid #45567c;border-radius:13px;padding:12px;min-width:0;width:100%}button{cursor:pointer;font-weight:650;overflow-wrap:anywhere;transition:background .18s}button:hover{background:#344875}button:focus-visible,input:focus-visible{outline:3px solid #ffc86a;outline-offset:2px}button[aria-current],#next{background:#72f5ce;color:#10182e;border-color:transparent}pre,output{font:17px/1.55 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#090f21;color:#ffc86a;padding:18px;margin:15px 0}#options{display:grid;gap:9px}#options button{text-align:left;font:16px monospace;white-space:pre-wrap}#options button.right{border-color:#72f5ce;color:#72f5ce}#options button.retry{border-color:#ff926f}#feedback{margin:16px 0;color:#ffe0b5}footer{color:#adbad6;font-size:14px;margin-top:26px}output{display:block;border-radius:12px;color:#72f5ce}label{min-width:0}input{margin-top:6px}#hint{background:none;border:none;text-decoration:underline;color:#c7d6f6}b{color:#ffaf89} @media(max-width:460px){main{padding:16px 0}nav button{padding:10px 2px;font-size:14px}pre{font-size:15px}small{font-size:10px}}
+</style>
+<main><header><div><small>PYTHON JOURNEY / 2027</small><h1>Radio Órbita</h1></div><svg viewBox="524 14 280 260" aria-hidden="true"><g transform="translate(548 93) rotate(5 105 72)" stroke="#111833" stroke-width="6"><path d="M36 8L157 -65" stroke="#fff9ec" stroke-linecap="round"/><circle cx="157" cy="-65" r="10" fill="#ff926f"/><rect x="3" y="9" width="228" height="144" rx="25" fill="#bf654b"/><rect width="228" height="142" rx="25" fill="#ff926f"/><rect x="16" y="16" width="196" height="43" rx="11" fill="#152442"/><path d="M36 38H71L79 30L87 48L98 22L109 51L119 32L129 38H190" fill="none" stroke="#72f5ce" stroke-width="4"/><path d="M30 82H114M30 98H114M30 114H114" stroke-linecap="round"/><circle cx="174" cy="98" r="28" fill="#ffdc88"/><path d="M174 98L187 82" stroke-linecap="round"/></g></svg></header>
+<nav aria-label="Misiones"></nav>
+<section id="lesson"><h2 tabindex="-1"></h2><p id="intro"></p><pre id="code"></pre><p id="question"></p><div id="options"></div><button id="hint">Dame una pista</button><div id="feedback" role="status"></div></section>
+<section id="studio" hidden><h2 tabindex="-1">¡Estás al aire!</h2><p>Prueba tu propia transmisión. Escribe dos nombres inventados y observa cómo cambia el mensaje.</p><div class="grid"><label>Apodo<input id="name" value="Sol Azul" maxlength="38"></label><label>Destino<input id="place" value="Marte" maxlength="38"></label></div><pre>apodo = input()
+destino = input()
+print(f"{apodo}, rumbo a {destino}!")</pre><small>SEÑAL EN VIVO</small><output for="name place"></output><p>Ya puedes recrear la radio en Python. Abre la clase 04 del curso y prueba el reto con tus propias palabras.</p></section>
+<button id="next" hidden>Continuar →</button><footer>Simulador de lectura de código · Funciona sin internet. Para ejecutar Python usa los archivos de la carpeta viaje. Tu progreso dura mientras mantengas abierta esta página.</footer></main>
+<script>
+const $=id=>document.getElementById(id)
+const missions=[
+['¿Me escuchan?','El botón print envía texto a la pantalla. Lee las dos instrucciones de arriba abajo.','print("Hola")\nprint("Luna")','¿Qué muestra la pantalla? ↵ indica un salto de línea.',['Hola Luna','Hola\nLuna','Luna\nHola'],1,['Con dos llamadas hay un salto entre las palabras.','Cada print deja el cursor en la línea siguiente.','Python empieza por la instrucción de arriba.'],'Cuenta cuántas veces aparece print. Cada llamada aquí ocupa una línea.'],
+['El loro de cabina','voz guarda el sonido del loro. Atención a las comillas.','voz = "Pío"\nprint("voz")\nprint(voz)','¿Qué repite el loro?',['Pío\nPío','voz\nvoz','voz\nPío'],2,['La primera llamada lleva comillas. Copia literalmente lo que encierran.','La segunda busca el contenido de voz porque va sin comillas.','Con comillas copias el texto. Sin ellas consultas la variable.'],'Tapa la última línea. ¿Qué tres letras ves entre comillas en el primer print?'],
+['La llamada lunar','input() espera una línea de texto. Alguien escribe 007 y pulsa Enter.','apodo = input()\nprint(apodo)','¿Qué imprime el programa?',['007','7','apodo'],0,['Los ceros siguen ahí. input() recoge texto.','Para perder los ceros tendrías que convertir el texto a número.','apodo está sin comillas. Se imprime su contenido.'],'Imagina que 007 es el nombre de un agente. Las tres letras o cifras cuentan.'],
+['Rumbo a Marte','La f permite insertar valores entre llaves. Escribes Sol y después Marte, cada uno en su línea.','apodo = input()\ndestino = input()\nprint(f"{apodo}, rumbo a {destino}!")','¿Qué mensaje sale al aire?',['Marte, rumbo a Sol!','Sol, rumbo a Marte!','{apodo}, rumbo a {destino}!'],1,['El primer dato se guarda en apodo. ¿Qué nombre aparece primero entre las llaves?','Cada respuesta ocupa el lugar indicado por su nombre.','La f activa los huecos. Sustituye cada nombre por lo que escribió el oyente.'],'Lee primero las dos asignaciones. Sustituye apodo por Sol y destino por Marte.']]
+let current=0
+const done=new Set()
+function tabs(){
+ const nav=document.querySelector('nav')
+ nav.replaceChildren()
+ missions.forEach((m,i)=>{
+ const b=document.createElement('button')
+ b.textContent=(done.has(i)?'✓ ':'')+'0'+(i+1)
+ b.setAttribute('aria-label','Misión '+(i+1)+' '+m[0]+(done.has(i)?', completada':''))
+ if(current===i)b.setAttribute('aria-current','step')
+ b.onclick=()=>show(i)
+ nav.append(b)
+ })
+}
+function show(i,focus=true){
+ current=i
+ tabs()
+ const end=i===4
+ $('lesson').hidden=end
+ $('studio').hidden=!end
+ if(focus)document.querySelector(end?'#studio h2':'#lesson h2').focus()
+ $('next').hidden=!end&&!done.has(i)
+ $('next').textContent=end?'Jugar otra vez':done.size===4?'Abrir mi emisora →':'Siguiente misión →'
+ if(end)return
+ const [name,intro,code,q,choices,right,why,hint]=missions[i]
+ document.querySelector('#lesson h2').textContent=name
+ $('intro').textContent=intro
+ $('code').textContent=code
+ $('question').textContent=q
+ $('feedback').textContent=''
+ $('hint').hidden=done.has(i)
+ $('hint').onclick=()=>{$('feedback').textContent=hint}
+ $('options').replaceChildren()
+ choices.forEach((word,j)=>{
+ const b=document.createElement('button')
+ b.textContent=word.replaceAll("\n"," ↵\n")
+ b.onclick=()=>{
+ const ok=j===right
+ b.className=ok?'right':'retry'
+ $('feedback').textContent=(ok?'¡Señal recibida! ':'Prueba otra vez. ')+why[j]
+ if(ok){
+ done.add(i)
+ tabs()
+ $('hint').hidden=true
+ $('next').hidden=false
+ if(done.size===4)$('next').textContent='Abrir mi emisora →'
+ }
+ }
+ $('options').append(b)
+ })
+}
+$('next').onclick=()=>{
+ if(current===4){done.clear();show(0);return}
+ if(done.size===4){show(4);return}
+ let i=(current+1)%4
+ while(done.has(i))i=(i+1)%4
+ show(i)
+}
+function play(){document.querySelector('output').textContent=$('name').value+', rumbo a '+$('place').value+'!'}
+$('name').oninput=$('place').oninput=play
+play()
+show(0,false)
+</script></html>
